@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>志望校マップ｜都留高校から見た大学ガイド</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">★</span>
+    <div>
+      <h1>志望校マップ</h1>
+      <p class="sub">山梨県立都留高等学校（大月市）からの距離と、各大学の学部・入試情報</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="stat" class="stat"></span>
+    <button id="btn-about" class="btn-ghost" type="button">このアプリについて</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <section class="filters">
+      <div class="search">
+        <input id="q" type="search" placeholder="大学名・学部・学科で検索（例：看護、情報、教育）" autocomplete="off">
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><span>分野</span><button class="link" data-clear="field" type="button">すべて解除</button></div>
+        <div id="f-field" class="chips"></div>
+        <p class="hint">複数選ぶと「どれかに当てはまる」学部が対象になります。</p>
+      </div>
+
+      <div class="fgroup two">
+        <div>
+          <div class="fhead"><span>都県</span></div>
+          <div id="f-pref" class="chips"></div>
+        </div>
+        <div>
+          <div class="fhead"><span>設置</span></div>
+          <div id="f-type" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><span>入試方式（いずれかを実施）</span></div>
+        <div id="f-method" class="chips"></div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><span>都留高校からの所要時間</span><span id="time-label" class="time-label"></span></div>
+        <input id="f-time" type="range" min="30" max="300" step="15" value="300">
+        <div class="range-scale"><span>30分</span><span>1時間</span><span>2時間</span><span>3時間</span><span>5時間</span></div>
+      </div>
+    </section>
+
+    <section class="listwrap">
+      <div class="list-head">
+        <span id="list-count"></span>
+        <label class="sort">並び順
+          <select id="sort">
+            <option value="time">所要時間が短い順</option>
+            <option value="dist">直線距離が近い順</option>
+            <option value="name">大学名順</option>
+            <option value="pref">都県順</option>
+          </select>
+        </label>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </aside>
+
+  <main class="mapwrap">
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </main>
+
+  <section id="detail" class="detail" aria-hidden="true">
+    <div class="detail-inner" id="detail-inner"></div>
+  </section>
+</div>
+
+<div id="about" class="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close>×</button>
+    <h2>このアプリについて</h2>
+    <div id="about-body"></div>
+  </div>
+</div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="data/univ_data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
