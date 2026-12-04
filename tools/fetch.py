@@ -1,6 +1,7 @@
 import json,subprocess,os,sys,time
 R='/tmp/claude-0/s/240045604526/scratchpad/raw'
 L=json.load(open(f'{R}/univ_list.json'))
+if os.environ.get('REV'): L=L[::-1]
 types=sys.argv[1].split(',')
 pages=['','outline/campus','outline/department','general/exam_subject','general/exam_result','recommend/exam_rec','recommend/exam_ao','recommend/exam_result','general/border_rate','outline/expense','general/schedule']
 os.makedirs(f'{R}/k',exist_ok=True)

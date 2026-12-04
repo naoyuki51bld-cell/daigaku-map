@@ -17,14 +17,16 @@
   };
   const num = (v) => (v == null || v === '' ? '—' : Number(v).toLocaleString('ja-JP'));
   const TYPE_CLS = { '国立': 'national', '公立': 'public', '私立': 'private' };
+  const TMAX = 480; // スライダーの右端＝制限なし
   const TBANDS = [
     { max: 60, color: '#1a9850', label: '1時間以内' },
     { max: 120, color: '#66a61e', label: '2時間以内' },
     { max: 180, color: '#e6ab02', label: '3時間以内' },
     { max: 240, color: '#d95f02', label: '4時間以内' },
-    { max: 9999, color: '#a6361c', label: '4時間超' },
+    { max: 360, color: '#a6361c', label: '6時間以内' },
+    { max: 99999, color: '#6a1b4d', label: '6時間超' },
   ];
-  const tcolor = (m) => (TBANDS.find((b) => m <= b.max) || TBANDS[4]).color;
+  const tcolor = (m) => (TBANDS.find((b) => m <= b.max) || TBANDS[TBANDS.length - 1]).color;
   const METHOD_KEYS = ['前期', '中期', '後期', '私立一般', '共テ利用', '学校推薦型', '総合型'];
   const METHOD_LABEL = { '前期': '前期（国公立）', '中期': '中期（国公立）', '後期': '後期（国公立）', '私立一般': '一般（私立）', '共テ利用': '共テ利用（私立）' };
   const HS_OPTS = [35, 37.5, 40, 42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 72.5];
@@ -41,7 +43,7 @@
   // ------------------------------------------------------------ state
   const st = {
     q: '', fields: new Set(), prefs: new Set(D.prefs), types: new Set(['国立', '公立', '私立']),
-    methods: new Set(), maxTime: 300, sort: 'time', selected: null, onlyField: true,
+    methods: new Set(), maxTime: TMAX, sort: 'time', selected: null, onlyField: true,
     hsMin: null, hsMax: null, feeMax: null,
   };
   const DET = (window.UNIV_DETAIL = window.UNIV_DETAIL || {});
@@ -56,7 +58,7 @@
           const d = DET[u.code];
           if (!d) { reject(new Error('no data')); return; }
           Object.assign(u, { general: d.general, generalResults: d.generalResults, recommend: d.recommend, recResults: d.recResults, schedule: d.schedule || [], venues: d.venues || [] });
-          for (const f of u.faculties) { f.desc = d.desc[f.key] || ''; f.hsm = d.hsm[f.key] || []; }
+          for (const f of u.faculties) { f.desc = d.desc[f.key] || ''; f.hsm = d.hsm[f.key] || []; f.hs = (d.hs || {})[f.key] || []; f.fees = (d.fees || {})[f.key] || []; }
           u._loaded = true;
           resolve(u);
         };
@@ -119,7 +121,7 @@
       if (!th.ok) continue;
       for (const c of u.campuses) {
         if (c.outside) continue;
-        if (c.travelMin != null && c.travelMin > st.maxTime && st.maxTime < 300) continue;
+        if (c.travelMin != null && c.travelMin > st.maxTime && st.maxTime < TMAX) continue;
         const facs = c.fac.map(([k, note]) => ({ f: u._facByKey[k], key: k, note })).filter((x) => x.f);
         const hits = facs.filter((x) => facOk(x.f) && (!th.facs || th.facs.has(x.key)));
         if ((facFilterOn() || th.facs) && !hits.length) continue;
@@ -137,7 +139,7 @@
   }).addTo(map);
 
   // distance rings
-  for (const km of [50, 100, 150, 200, 250]) {
+  for (const km of [50, 100, 200, 300, 500, 800, 1200]) {
     L.circle([O.lat, O.lng], { radius: km * 1000, color: '#8b93a3', weight: 1, dashArray: '4 6', fill: false, interactive: false }).addTo(map);
     const lat = O.lat + km / 111.0;
     L.tooltip({ permanent: true, direction: 'center', className: 'ring-label' }).setLatLng([lat, O.lng]).setContent(`${km}km`).addTo(map);
@@ -203,17 +205,35 @@
     return cnt;
   }
   const FCNT = fieldCounts();
+  const PCNT = {};
+  for (const u of D.univs) PCNT[u.pref] = (PCNT[u.pref] || 0) + 1;
   function renderFilters() {
     $('#f-field').innerHTML = D.fields.map((f) => chip(f, st.fields.has(f), FCNT[f] || 0)).join('');
-    $('#f-pref').innerHTML = D.prefs.map((p) => chip(p, st.prefs.has(p))).join('');
+    $('#f-region').innerHTML = D.regions.map(([r, ps]) => {
+      const n = ps.filter((p) => st.prefs.has(p)).length;
+      return `<button type="button" class="chip ${n === ps.length ? 'on' : n ? 'part' : ''}" data-v="${esc(r)}">${esc(r)}</button>`;
+    }).join('');
+    $('#f-pref').innerHTML = D.regions.map(([r, ps]) => `<div class="pref-row"><span class="pref-r">${esc(r)}</span>${ps.map((p) => chip(p, st.prefs.has(p), PCNT[p] || 0)).join('')}</div>`).join('');
+    $('#pref-sum').textContent = st.prefs.size === D.prefs.length ? '全国' : `${st.prefs.size}都道府県を選択中`;
     const types = ['国立', '公立', '私立'].filter((t) => D.univs.some((u) => u.type === t));
     $('#f-type').innerHTML = types.map((t) => chip(t, st.types.has(t))).join('');
     $('#f-method').innerHTML = METHOD_KEYS.map((m) => chip(m, st.methods.has(m), null, METHOD_LABEL[m])).join('');
-    $('#time-label').textContent = st.maxTime >= 300 ? '制限なし' : `${fmtMin(st.maxTime)}以内`;
+    $('#time-label').textContent = st.maxTime >= TMAX ? '制限なし' : `${fmtMin(st.maxTime)}以内`;
   }
   function toggle(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
   $('#f-field').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; toggle(st.fields, b.dataset.v); update(); });
   $('#f-pref').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; toggle(st.prefs, b.dataset.v); update(); });
+  $('#f-region').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const ps = (D.regions.find(([r]) => r === b.dataset.v) || [0, []])[1];
+    // 全部選ばれている地方を押すとその地方だけ外す。全国表示のときに押すとその地方だけにする
+    if (st.prefs.size === D.prefs.length) { st.prefs = new Set(ps); }
+    else if (ps.every((p) => st.prefs.has(p))) ps.forEach((p) => st.prefs.delete(p));
+    else ps.forEach((p) => st.prefs.add(p));
+    update();
+  });
+  document.querySelector('[data-pref="all"]').addEventListener('click', () => { st.prefs = new Set(D.prefs); update(); });
+  document.querySelector('[data-pref="near"]').addEventListener('click', () => { st.prefs = new Set(['山梨', '長野', '静岡', '東京', '神奈川', '埼玉']); update(); });
   $('#f-type').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; toggle(st.types, b.dataset.v); update(); });
   $('#f-method').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; toggle(st.methods, b.dataset.v); update(); });
   document.querySelector('[data-clear="field"]').addEventListener('click', () => { st.fields.clear(); update(); });
@@ -448,7 +468,8 @@
       <div class="sec"><h3>学部・学科（入学定員・偏差値・学費）</h3>
         <div class="toolbar">${filterToggle()}<span class="note">出典：Kei-Net「学部・学科」「偏差値（ボーダーライン）」「学費」</span></div>
         <p class="note">偏差値は河合塾が予想する<b>ボーダー偏差値</b>（${esc(u.borderYear || '')}・合格可能性50％のライン、一般選抜の個別試験）です。「BF」はボーダー・フリー（不合格者が少なくボーダーを設定できない）。共テ得点率は共通テストのボーダー得点率です。学費は<b>初年度納入金</b>（${esc(u.feeYear || '')}）で、2年目以降は入学金がなくなります。</p>
-        ${facRows || '<p class="note">選択中の分野に当てはまる学部はありません。</p>'}</div>`;
+        ${facRows || '<p class="note">選択中の分野に当てはまる学部はありません。</p>'}
+        ${(u.extraFee || []).length ? `<details class="fees"><summary class="note">▶ 学部に結びつけられなかった学費の区分（改組前の学部名など・Kei-Net掲載のまま）</summary><table class="t"><tr><th>区分</th><th class="num">初年度合計</th></tr>${u.extraFee.map((x) => `<tr><td>${esc(x.fac)}</td><td class="num">${x.totals.length ? x.totals.map((t) => `${t[0] ? esc(t[0]) + '：' : ''}<b>${num(t[1])}円</b>`).join('<br>') : x.total ? `<b>${num(x.total)}円</b>` : '—'}</td></tr>`).join('')}</table></details>` : ''}</div>`;
   }
 
   // ---------- subjects table
@@ -538,8 +559,8 @@
         <table class="t sched"><tr><th>学科等</th><th>日程・方式</th><th>出願締切</th><th>入試日</th><th>合格発表</th><th>手続締切</th></tr>
         ${items.map((it) => `<tr><td>${esc(it.deps || '学部全体')}</td><td>${esc(it.method)}</td><td><b>${esc(it.deadline)}</b></td><td>${esc(it.exam)}</td><td>${esc(it.announce)}</td><td><b>${esc(it.procedure)}</b></td></tr>`).join('')}</table></div>`).join('');
     const ven = (u.venues || []).length ? `<div class="sec"><h3>試験会場（一般選抜）</h3><table class="t"><tr><th>日程・方式</th><th>学部（学科）</th><th>入試日</th><th>試験会場</th></tr>
-        ${u.venues.map((v) => `<tr><td>${esc(v.label)}</td><td>${esc(v.fac || '全学部')}</td><td>${esc(v.exam)}</td><td>${esc(v.venue).replace(/甲府/g, '<b class="near">甲府</b>')}</td></tr>`).join('')}</table>
-        <p class="note">「甲府」など地方会場で受けられる場合があります。会場は大学に指定・制限されることがあります。</p></div>` : '';
+        ${u.venues.map((v) => `<tr><td>${esc(v.label)}</td><td>${esc(v.fac || '全学部')}</td><td>${esc(v.exam)}</td><td>${esc(v.venue).replace(/甲府|東京|八王子|立川|新宿|横浜|松本/g, (m) => `<b class="near">${m}</b>`)}</td></tr>`).join('')}</table>
+        <p class="note">オレンジ色は都留高校から行きやすい会場（甲府・東京など）です。遠くの大学でも、地方会場で受けられることがあります。会場は大学に指定・制限されることがあります。</p></div>` : '';
     const indiv = blocks ? `<div class="sec"><h3>一般選抜の日程（${esc(u.subjectYear)}）</h3><p class="note">${esc(SCHED_LEGEND)}</p>
         <div class="toolbar">${filterToggle()}</div>${blocks}</div>` :
       (kNat ? `<div class="warn">大学・学部ごとの日程は、Kei-Netでは12月下旬ごろに掲載される予定で、まだ載っていません。上の共通日程を目安にしてください。</div>` : `<div class="warn">Kei-Netにこの大学の一般選抜の日程が載っていません。<a href="${esc(u.admissionUrl || u.hp)}" target="_blank" rel="noopener">大学公式の入試情報</a>で確認してください。</div>`);
@@ -614,7 +635,7 @@
 
   // ------------------------------------------------------------ about
   $('#about-body').innerHTML = `
-    <p>山梨県立都留高等学校（${esc(O.address)}）を起点に、山梨・長野・静岡・東京・埼玉・神奈川の大学を地図で比べるためのアプリです。国公立・私立あわせて${D.univs.length}大学を収録しています。</p>
+    <p>山梨県立都留高等学校（${esc(O.address)}）を起点に、全国の大学を地図で比べるためのアプリです。国公立・私立あわせて${D.univs.length}大学を収録しています。</p>
     <ul>
       <li><b>地図の色</b>：都留高校からの所要時間の目安です。破線の円は直線距離です。</li>
       <li><b>分野で絞り込み</b>：学科名から自動で分野を付けています。気になる分野を選ぶと、当てはまる学部があるキャンパスだけが表示されます。</li>
@@ -628,7 +649,7 @@
       <li>入試日程：私立大学はKei-Netの「入試日程・会場」（出願締切・入試日・合格発表・手続締切）。国公立大学は大学別の日程がまだKei-Netに載っていないため、文部科学省の実施要領にある全国共通の日程を載せています。</li>
       <li>偏差値：河合塾のボーダー偏差値・共通テストボーダー得点率（${esc((D.univs.find((u) => u.borderYear) || {}).borderYear || '')}の予想）。合格可能性50％のラインで、模試の偏差値と比べるための目安です。</li>
       <li>学費：Kei-Net掲載の初年度納入金（${esc((D.univs.find((u) => u.feeYear) || {}).feeYear || '')}）。教科書代・実習費などが別にかかることがあります。</li>
-      <li>キャンパスの位置：国土地理院の住所検索で住所から求めました。所要時間は目安で、「推定」は主要駅までの時間と駅からの距離から計算した値です。</li>
+      <li>キャンパスの位置：国土地理院の住所検索で住所から求めました。所要時間は目安で、「推定」は主要駅までの時間と駅からの距離から計算した値です。北海道・四国・九州・沖縄などは羽田空港からの飛行機を使う経路で見積もっています（出発前の待ち時間を含みます）。</li>
       <li>データ取得日：${esc(D.checked)}。入試は毎年変わります。<b>出願の前に、必ず大学の学生募集要項で確認してください。</b></li>
     </ul>`;
   $('#btn-about').addEventListener('click', () => { $('#about').hidden = false; });

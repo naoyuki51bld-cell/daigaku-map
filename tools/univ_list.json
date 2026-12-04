@@ -1,213 +1,1263 @@
 [
  {
-  "pref": "山梨",
+  "pref": "北海道",
   "type": "国立",
-  "code": "1215",
-  "name": "山梨大学",
-  "hp": "https://www.yamanashi.ac.jp/"
+  "code": "1005",
+  "name": "旭川医科大学",
+  "hp": "https://www.asahikawa-med.ac.jp/"
  },
  {
-  "pref": "山梨",
-  "type": "公立",
-  "code": "1560",
-  "name": "都留文科大学",
-  "hp": "https://www.tsuru.ac.jp/"
- },
- {
-  "pref": "山梨",
-  "type": "公立",
-  "code": "1561",
-  "name": "山梨県立大学",
-  "hp": "https://www.yamanashi-ken.ac.jp/"
- },
- {
-  "pref": "山梨",
-  "type": "私立",
-  "code": "2387",
-  "name": "健康科学大学",
-  "hp": "https://www.kenkoudai.ac.jp/"
- },
- {
-  "pref": "山梨",
-  "type": "私立",
-  "code": "2385",
-  "name": "身延山大学",
-  "hp": "https://www.min.ac.jp/"
- },
- {
-  "pref": "山梨",
-  "type": "私立",
-  "code": "2386",
-  "name": "山梨英和大学",
-  "hp": "https://www.yamanashi-eiwa.ac.jp/"
- },
- {
-  "pref": "山梨",
-  "type": "私立",
-  "code": "2384",
-  "name": "山梨学院大学",
-  "hp": "https://www.ygu.ac.jp/"
- },
- {
-  "pref": "長野",
+  "pref": "北海道",
   "type": "国立",
-  "code": "1225",
-  "name": "信州大学",
-  "hp": "https://www.shinshu-u.ac.jp/"
+  "code": "1010",
+  "name": "小樽商科大学",
+  "hp": "https://www.otaru-uc.ac.jp/"
  },
  {
-  "pref": "長野",
-  "type": "公立",
-  "code": "1567",
-  "name": "公立諏訪東京理科大学",
-  "hp": "https://www.sus.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "公立",
-  "code": "1563",
-  "name": "長野大学",
-  "hp": "https://www.nagano.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "公立",
-  "code": "1562",
-  "name": "長野県看護大学",
-  "hp": "https://www.nagano-nurs.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "公立",
-  "code": "1566",
-  "name": "長野県立大学",
-  "hp": "https://www.u-nagano.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2392",
-  "name": "佐久大学",
-  "hp": "https://www.saku.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2397",
-  "name": "清泉大学",
-  "hp": "https://u-seisen.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2398",
-  "name": "長野保健医療大学",
-  "hp": "https://shitoku.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2393",
-  "name": "松本大学",
-  "hp": "https://www.matsumoto-u.ac.jp/"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2394",
-  "name": "松本看護大学",
-  "hp": "https://www.matsutan.jp/nursing"
- },
- {
-  "pref": "長野",
-  "type": "私立",
-  "code": "2396",
-  "name": "松本歯科大学",
-  "hp": "https://www.mdu.ac.jp/"
- },
- {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "国立",
-  "code": "1230",
-  "name": "静岡大学",
-  "hp": "https://www.shizuoka.ac.jp/"
+  "code": "1015",
+  "name": "帯広畜産大学",
+  "hp": "https://www.obihiro.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "国立",
-  "code": "1235",
-  "name": "浜松医科大学",
-  "hp": "https://www.hama-med.ac.jp/"
+  "code": "1020",
+  "name": "北見工業大学",
+  "hp": "https://www.kitami-it.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
+  "type": "国立",
+  "code": "1025",
+  "name": "北海道大学",
+  "hp": "https://www.hokudai.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "国立",
+  "code": "1030",
+  "name": "北海道教育大学",
+  "hp": "https://www.hokkyodai.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "国立",
+  "code": "1035",
+  "name": "室蘭工業大学",
+  "hp": "https://muroran-it.ac.jp/"
+ },
+ {
+  "pref": "北海道",
   "type": "公立",
-  "code": "1570",
-  "name": "静岡県立大学",
-  "hp": "https://www.u-shizuoka-ken.ac.jp/"
+  "code": "1501",
+  "name": "旭川市立大学",
+  "hp": "https://www.asahikawa-u.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "公立",
-  "code": "1572",
-  "name": "静岡県立農林環境専門職大学",
-  "hp": "https://shizuoka-norin-u.ac.jp/"
+  "code": "1510",
+  "name": "釧路公立大学",
+  "hp": "https://www.kushiro-pu.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "公立",
-  "code": "1571",
-  "name": "静岡文化芸術大学",
-  "hp": "https://www.suac.ac.jp/"
+  "code": "1509",
+  "name": "公立千歳科学技術大学",
+  "hp": "https://www.chitose.ac.jp/"
  },
  {
-  "pref": "静岡",
-  "type": "私立",
-  "code": "2429",
-  "name": "静岡英和学院大学",
-  "hp": "https://www.shizuoka-eiwa.ac.jp/"
+  "pref": "北海道",
+  "type": "公立",
+  "code": "1507",
+  "name": "公立はこだて未来大学",
+  "hp": "https://www.fun.ac.jp/"
  },
  {
-  "pref": "静岡",
-  "type": "私立",
-  "code": "2426",
-  "name": "静岡産業大学",
-  "hp": "https://www.ssu.ac.jp/"
+  "pref": "北海道",
+  "type": "公立",
+  "code": "1505",
+  "name": "札幌医科大学",
+  "hp": "https://web.sapmed.ac.jp/"
  },
  {
-  "pref": "静岡",
-  "type": "私立",
-  "code": "2420",
-  "name": "静岡福祉大学",
-  "hp": "https://www.suw.ac.jp/"
+  "pref": "北海道",
+  "type": "公立",
+  "code": "1506",
+  "name": "札幌市立大学",
+  "hp": "https://www.scu.ac.jp/"
  },
  {
-  "pref": "静岡",
-  "type": "私立",
-  "code": "2422",
-  "name": "静岡理工科大学",
-  "hp": "https://www.sist.ac.jp/"
+  "pref": "北海道",
+  "type": "公立",
+  "code": "1508",
+  "name": "名寄市立大学",
+  "hp": "https://www.nayoro.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "私立",
-  "code": "2423",
-  "name": "聖隷クリストファー大学",
-  "hp": "https://www.seirei.ac.jp/"
+  "code": "2023",
+  "name": "育英館大学",
+  "hp": "https://www.ikueikan.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "私立",
-  "code": "2427",
-  "name": "常葉大学",
-  "hp": "https://www.tokoha-u.ac.jp/"
+  "code": "2002",
+  "name": "札幌大学",
+  "hp": "https://www.sapporo-u.ac.jp/"
  },
  {
-  "pref": "静岡",
+  "pref": "北海道",
   "type": "私立",
-  "code": "2421",
-  "name": "浜松学院大学",
-  "hp": "https://hamagaku.ac.jp/hgu/"
+  "code": "2003",
+  "name": "札幌学院大学",
+  "hp": "https://www.sgu.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2024",
+  "name": "札幌芸術大学",
+  "hp": "https://www.sapporo-otani.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2016",
+  "name": "札幌国際大学",
+  "hp": "https://www.siu.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2025",
+  "name": "札幌保健医療大学",
+  "hp": "https://www.sapporo-hokeniryou-u.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2004",
+  "name": "星槎道都大学",
+  "hp": "https://www.seisadohto.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2022",
+  "name": "天使大学",
+  "hp": "https://www.tenshi.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2020",
+  "name": "日本赤十字北海道看護大学",
+  "hp": "https://www.rchokkaido-cn.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2033",
+  "name": "日本医療大学",
+  "hp": "https://www.jhu.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2005",
+  "name": "函館大学",
+  "hp": "https://www.hakodate-u.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2006",
+  "name": "藤女子大学",
+  "hp": "https://www.fujijoshi.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2017",
+  "name": "北翔大学",
+  "hp": "https://www.hokusho-u.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2007",
+  "name": "北星学園大学",
+  "hp": "https://www.hokusei.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2018",
+  "name": "北洋大学",
+  "hp": "https://hokuyo.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2008",
+  "name": "北海学園大学",
+  "hp": "https://www.hgu.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2009",
+  "name": "北海商科大学",
+  "hp": "https://www.hokkai.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2015",
+  "name": "北海道医療大学",
+  "hp": "https://www.hoku-iryo-u.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2013",
+  "name": "北海道科学大学",
+  "hp": "https://www.hus.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2010",
+  "name": "北海道情報大学",
+  "hp": "https://www.do-johodai.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2011",
+  "name": "北海道千歳リハビリテーション大学",
+  "hp": "https://www.chitose-reha.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2021",
+  "name": "北海道文教大学",
+  "hp": "https://www.do-bunkyodai.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2012",
+  "name": "北海道武蔵女子大学",
+  "hp": "https://www.hmu.ac.jp/"
+ },
+ {
+  "pref": "北海道",
+  "type": "私立",
+  "code": "2014",
+  "name": "酪農学園大学",
+  "hp": "https://www.rakuno.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "国立",
+  "code": "1040",
+  "name": "弘前大学",
+  "hp": "https://www.hirosaki-u.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "公立",
+  "code": "1516",
+  "name": "青森県立保健大学",
+  "hp": "https://www.auhw.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "公立",
+  "code": "1513",
+  "name": "青森公立大学",
+  "hp": "https://www.nebuta.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2026",
+  "name": "青森大学",
+  "hp": "https://www.aomori-u.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2031",
+  "name": "青森中央学院大学",
+  "hp": "https://www.aomoricgu.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2027",
+  "name": "柴田学園大学",
+  "hp": "https://univ.shibata.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2029",
+  "name": "八戸学院大学",
+  "hp": "https://www.hachinohe-u.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2028",
+  "name": "八戸工業大学",
+  "hp": "https://www.hi-tech.ac.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2032",
+  "name": "弘前医療福祉大学",
+  "hp": "https://www.hirosakiuhw.jp/"
+ },
+ {
+  "pref": "青森",
+  "type": "私立",
+  "code": "2030",
+  "name": "弘前学院大学",
+  "hp": "https://www.hirogaku.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "国立",
+  "code": "1045",
+  "name": "岩手大学",
+  "hp": "https://www.iwate-u.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "公立",
+  "code": "1512",
+  "name": "岩手県立大学",
+  "hp": "https://www.iwate-pu.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "私立",
+  "code": "2041",
+  "name": "岩手医科大学",
+  "hp": "https://www.iwate-med.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "私立",
+  "code": "2042",
+  "name": "いわて富士大学",
+  "hp": "https://www.fuji-u.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "私立",
+  "code": "2044",
+  "name": "岩手保健医療大学",
+  "hp": "https://www.iwate-uhms.ac.jp/"
+ },
+ {
+  "pref": "岩手",
+  "type": "私立",
+  "code": "2043",
+  "name": "盛岡大学",
+  "hp": "https://morioka-u.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "国立",
+  "code": "1050",
+  "name": "東北大学",
+  "hp": "https://www.tohoku.ac.jp/japanese/"
+ },
+ {
+  "pref": "宮城",
+  "type": "国立",
+  "code": "1055",
+  "name": "宮城教育大学",
+  "hp": "https://www.miyakyo-u.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "公立",
+  "code": "1514",
+  "name": "宮城大学",
+  "hp": "https://www.myu.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2054",
+  "name": "石巻専修大学",
+  "hp": "https://www.senshu-u.ac.jp/ishinomaki/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2064",
+  "name": "尚絅学院大学",
+  "hp": "https://www.shokei.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2055",
+  "name": "仙台大学",
+  "hp": "https://www.sendaidaigaku.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2062",
+  "name": "仙台白百合大学",
+  "hp": "https://www.sendai-shirayuri.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2065",
+  "name": "仙台青葉学院大学",
+  "hp": "https://seiyogakuin.ac.jp/university/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2059",
+  "name": "東北医科薬科大学",
+  "hp": "https://www.tohoku-mpu.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2056",
+  "name": "東北学院大学",
+  "hp": "https://www.tohoku-gakuin.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2057",
+  "name": "東北工業大学",
+  "hp": "https://www.tohtech.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2060",
+  "name": "東北生活文化大学",
+  "hp": "https://www.mishima.ac.jp/tsb/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2058",
+  "name": "東北福祉大学",
+  "hp": "https://www.tfu.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2063",
+  "name": "東北文化学園大学",
+  "hp": "https://www.tbgu.ac.jp/"
+ },
+ {
+  "pref": "宮城",
+  "type": "私立",
+  "code": "2061",
+  "name": "宮城学院女子大学",
+  "hp": "https://www.mgu.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "国立",
+  "code": "1060",
+  "name": "秋田大学",
+  "hp": "https://www.akita-u.ac.jp/honbu/"
+ },
+ {
+  "pref": "秋田",
+  "type": "公立",
+  "code": "1517",
+  "name": "秋田県立大学",
+  "hp": "https://www.akita-pu.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "公立",
+  "code": "1522",
+  "name": "秋田公立美術大学",
+  "hp": "https://www.akibi.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "公立",
+  "code": "1521",
+  "name": "国際教養大学",
+  "hp": "https://web.aiu.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "私立",
+  "code": "2075",
+  "name": "秋田看護福祉大学",
+  "hp": "https://www.well.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "私立",
+  "code": "2073",
+  "name": "日本赤十字東北看護大学",
+  "hp": "https://www.rctohoku.ac.jp/"
+ },
+ {
+  "pref": "秋田",
+  "type": "私立",
+  "code": "2072",
+  "name": "ノースアジア大学",
+  "hp": "https://www.nau.ac.jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "国立",
+  "code": "1065",
+  "name": "山形大学",
+  "hp": "https://www.yamagata-u.ac.jp/jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "公立",
+  "code": "1530",
+  "name": "東北公益文科大学",
+  "hp": "https://www.koeki-u.ac.jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "公立",
+  "code": "1529",
+  "name": "東北農林専門職大学",
+  "hp": "https://tpuaf.ac.jp/university/"
+ },
+ {
+  "pref": "山形",
+  "type": "公立",
+  "code": "1511",
+  "name": "山形県立保健医療大学",
+  "hp": "https://www.yachts.ac.jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "公立",
+  "code": "1527",
+  "name": "山形県立米沢栄養大学",
+  "hp": "https://www.u.yone.ac.jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "私立",
+  "code": "2086",
+  "name": "電動モビリティシステム専門職大学",
+  "hp": ""
+ },
+ {
+  "pref": "山形",
+  "type": "私立",
+  "code": "2083",
+  "name": "東北芸術工科大学",
+  "hp": "https://www.tuad.ac.jp/"
+ },
+ {
+  "pref": "山形",
+  "type": "私立",
+  "code": "2082",
+  "name": "東北文教大学",
+  "hp": "https://www.t-bunkyo.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "国立",
+  "code": "1070",
+  "name": "福島大学",
+  "hp": "https://www.fukushima-u.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "公立",
+  "code": "1518",
+  "name": "会津大学",
+  "hp": "https://www.u-aizu.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "公立",
+  "code": "1515",
+  "name": "福島県立医科大学",
+  "hp": "https://www.fmu.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "私立",
+  "code": "2094",
+  "name": "医療創生大学",
+  "hp": "https://www.isu.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "私立",
+  "code": "2096",
+  "name": "奥羽大学",
+  "hp": "https://www.ohu-u.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "私立",
+  "code": "2095",
+  "name": "郡山女子大学",
+  "hp": "https://www.koriyama-kgc.ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "私立",
+  "code": "2097",
+  "name": "東日本国際大学",
+  "hp": "https://www.shk-ac.jp/"
+ },
+ {
+  "pref": "福島",
+  "type": "私立",
+  "code": "2098",
+  "name": "福島学院大学",
+  "hp": "https://www.fukushima-college.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "国立",
+  "code": "1075",
+  "name": "茨城大学",
+  "hp": "https://www.ibaraki.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "国立",
+  "code": "1085",
+  "name": "筑波大学",
+  "hp": "https://www.tsukuba.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "国立",
+  "code": "1080",
+  "name": "筑波技術大学",
+  "hp": "https://www.tsukuba-tech.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "公立",
+  "code": "1519",
+  "name": "茨城県立医療大学",
+  "hp": "https://www.ipu.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2115",
+  "name": "アール医療専門職大学",
+  "hp": "https://a-ru.ac.jp/university/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2107",
+  "name": "茨城キリスト教大学",
+  "hp": "https://www.icc.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2110",
+  "name": "つくば国際大学",
+  "hp": "https://www.ktt.ac.jp/tiu/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2108",
+  "name": "常磐大学",
+  "hp": "https://www.tokiwa.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2112",
+  "name": "日本ウェルネススポーツ大学",
+  "hp": "https://www.nihonwellness.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2111",
+  "name": "日本国際学園大学",
+  "hp": "https://www.japan-iu.ac.jp/"
+ },
+ {
+  "pref": "茨城",
+  "type": "私立",
+  "code": "2109",
+  "name": "流通経済大学",
+  "hp": "https://www.rku.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "国立",
+  "code": "1090",
+  "name": "宇都宮大学",
+  "hp": "https://www.utsunomiya-u.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2120",
+  "name": "足利大学",
+  "hp": "https://ashikaga.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2126",
+  "name": "宇都宮共和大学",
+  "hp": "https://www.kyowa-u.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2125",
+  "name": "国際医療福祉大学",
+  "hp": "https://www.iuhw.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2121",
+  "name": "作新学院大学",
+  "hp": "https://www.sakushin-u.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2122",
+  "name": "自治医科大学",
+  "hp": "https://www.jichi.ac.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2123",
+  "name": "獨協医科大学",
+  "hp": "https://www.dokkyomed.ac.jp/dmu/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2124",
+  "name": "白鷗大学",
+  "hp": "https://hakuoh.jp/"
+ },
+ {
+  "pref": "栃木",
+  "type": "私立",
+  "code": "2127",
+  "name": "文星芸術大学",
+  "hp": "https://geidai.bunsei.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "国立",
+  "code": "1095",
+  "name": "群馬大学",
+  "hp": "https://www.gunma-u.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "公立",
+  "code": "1524",
+  "name": "群馬県立県民健康科学大学",
+  "hp": "https://www.gchs.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "公立",
+  "code": "1525",
+  "name": "群馬県立女子大学",
+  "hp": "https://www.gpwu.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "公立",
+  "code": "1520",
+  "name": "高崎経済大学",
+  "hp": "https://www.tcue.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "公立",
+  "code": "1523",
+  "name": "前橋工科大学",
+  "hp": "https://www.maebashi-it.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2134",
+  "name": "育英大学",
+  "hp": "https://www.ikuei-g.ac.jp/university/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2119",
+  "name": "太田医療科学大学",
+  "hp": "https://www.ota.ac.jp/univ/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2136",
+  "name": "関東学園大学",
+  "hp": "https://www.kanto-gakuen.ac.jp/univer2/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2137",
+  "name": "共愛学園前橋国際大学",
+  "hp": "https://www.kyoai.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2140",
+  "name": "群馬医療福祉大学",
+  "hp": ""
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2133",
+  "name": "群馬パース大学",
+  "hp": "https://www.paz.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2130",
+  "name": "ぐんま未来大学",
+  "hp": "https://www.gmu.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2135",
+  "name": "上武大学",
+  "hp": "https://www.jobu.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2139",
+  "name": "高崎健康福祉大学",
+  "hp": "https://www.takasaki-u.ac.jp/"
+ },
+ {
+  "pref": "群馬",
+  "type": "私立",
+  "code": "2131",
+  "name": "高崎商科大学",
+  "hp": "https://www.tuc.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "国立",
+  "code": "1100",
+  "name": "埼玉大学",
+  "hp": "https://www.saitama-u.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "公立",
+  "code": "1526",
+  "name": "埼玉県立大学",
+  "hp": "https://www.spu.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2166",
+  "name": "浦和大学",
+  "hp": "https://www.urawa.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2167",
+  "name": "共栄大学",
+  "hp": "https://www.kyoei.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2150",
+  "name": "埼玉医科大学",
+  "hp": "https://www.saitama-med.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2164",
+  "name": "埼玉学園大学",
+  "hp": "https://www.saigaku.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2149",
+  "name": "埼玉工業大学",
+  "hp": "https://www.sit.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2161",
+  "name": "十文字学園女子大学",
+  "hp": "https://www.jumonji-u.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2152",
+  "name": "城西大学",
+  "hp": "https://www.josai.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2165",
+  "name": "尚美学園大学",
+  "hp": "https://www.shobi-u.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2153",
+  "name": "駿河台大学",
+  "hp": "https://www.surugadai.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2154",
+  "name": "聖学院大学",
+  "hp": "https://www.seigakuin-univ.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2163",
+  "name": "西武文理大学",
+  "hp": "https://www.bunri-c.ac.jp/univ/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2142",
+  "name": "東都大学",
+  "hp": "https://www.tohto.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2155",
+  "name": "東邦音楽大学",
+  "hp": "https://www.toho-music.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2156",
+  "name": "獨協大学",
+  "hp": "https://www.dokkyo.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2157",
+  "name": "日本工業大学",
+  "hp": "https://www.nit.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2143",
+  "name": "日本医療科学大学",
+  "hp": "https://www.nims.ac.jp/wp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2226",
+  "name": "日本栄養大学",
+  "hp": "https://www.eiyo.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2129",
+  "name": "日本保健医療大学",
+  "hp": ""
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2168",
+  "name": "日本薬科大学",
+  "hp": "https://www.nichiyaku.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2145",
+  "name": "人間総合科学大学",
+  "hp": "https://www.human.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2158",
+  "name": "文教大学",
+  "hp": "https://www.bunkyo.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2162",
+  "name": "平成国際大学",
+  "hp": "https://www.hiu.ac.jp/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2146",
+  "name": "武蔵野学院大学",
+  "hp": "https://www.musashino.ac.jp/mgu/"
+ },
+ {
+  "pref": "埼玉",
+  "type": "私立",
+  "code": "2169",
+  "name": "ものつくり大学",
+  "hp": "https://www.iot.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "国立",
+  "code": "1105",
+  "name": "千葉大学",
+  "hp": "https://www.chiba-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "公立",
+  "code": "1528",
+  "name": "千葉県立保健医療大学",
+  "hp": "https://www.pref.chiba.lg.jp/hoidai/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2191",
+  "name": "愛国学園大学",
+  "hp": "https://www.aikoku-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2141",
+  "name": "植草学園大学",
+  "hp": "https://www.uekusa.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2144",
+  "name": "ＳＢＣ東京医療大学",
+  "hp": "https://www.sbctmu.ac.jp"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2170",
+  "name": "江戸川大学",
+  "hp": "https://www.edogawa-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2192",
+  "name": "開智国際大学",
+  "hp": "https://www.kaichi.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2128",
+  "name": "亀田医療大学",
+  "hp": "https://www.kameda.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2172",
+  "name": "神田外語大学",
+  "hp": "https://www.kandagaigo.ac.jp/kuis/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2180",
+  "name": "敬愛大学",
+  "hp": "https://www.u-keiai.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2173",
+  "name": "国際武道大学",
+  "hp": "https://www.budo-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2132",
+  "name": "三育学院大学",
+  "hp": "https://www.saniku.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2186",
+  "name": "秀明大学",
+  "hp": "https://www.shumei-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2174",
+  "name": "淑徳大学",
+  "hp": "https://www.shukutoku.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2175",
+  "name": "城西国際大学",
+  "hp": "https://www.jiu.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2176",
+  "name": "聖徳大学",
+  "hp": "https://www.seitoku-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2190",
+  "name": "清和大学",
+  "hp": "https://www.seiwa-univ.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2193",
+  "name": "千葉科学大学",
+  "hp": "https://www.cis.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2177",
+  "name": "千葉経済大学",
+  "hp": "https://www.cku.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2178",
+  "name": "千葉工業大学",
+  "hp": "https://www.it-chiba.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2179",
+  "name": "千葉商科大学",
+  "hp": "https://www.cuc.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2181",
+  "name": "中央学院大学",
+  "hp": "https://www.cgu.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2183",
+  "name": "東京基督教大学",
+  "hp": "https://www.tci.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2184",
+  "name": "東京情報大学",
+  "hp": "https://www.tuis.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2151",
+  "name": "明海大学",
+  "hp": "https://www.meikai.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2187",
+  "name": "麗澤大学",
+  "hp": "https://www.reitaku-u.ac.jp/"
+ },
+ {
+  "pref": "千葉",
+  "type": "私立",
+  "code": "2188",
+  "name": "和洋女子大学",
+  "hp": "https://www.wayo.ac.jp/"
  },
  {
   "pref": "東京",
@@ -718,7 +1768,7 @@
   "type": "私立",
   "code": "2248",
   "name": "東京家政大学",
-  "hp": null
+  "hp": ""
  },
  {
   "pref": "東京",
@@ -900,7 +1950,7 @@
   "type": "私立",
   "code": "2263",
   "name": "桐朋学園大学",
-  "hp": null
+  "hp": ""
  },
  {
   "pref": "東京",
@@ -1120,188 +2170,6 @@
   "hp": "https://www.waseda.jp/"
  },
  {
-  "pref": "埼玉",
-  "type": "国立",
-  "code": "1100",
-  "name": "埼玉大学",
-  "hp": "https://www.saitama-u.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "公立",
-  "code": "1526",
-  "name": "埼玉県立大学",
-  "hp": "https://www.spu.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2166",
-  "name": "浦和大学",
-  "hp": "https://www.urawa.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2167",
-  "name": "共栄大学",
-  "hp": "https://www.kyoei.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2150",
-  "name": "埼玉医科大学",
-  "hp": "https://www.saitama-med.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2164",
-  "name": "埼玉学園大学",
-  "hp": "https://www.saigaku.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2149",
-  "name": "埼玉工業大学",
-  "hp": "https://www.sit.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2161",
-  "name": "十文字学園女子大学",
-  "hp": "https://www.jumonji-u.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2152",
-  "name": "城西大学",
-  "hp": "https://www.josai.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2165",
-  "name": "尚美学園大学",
-  "hp": "https://www.shobi-u.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2153",
-  "name": "駿河台大学",
-  "hp": "https://www.surugadai.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2154",
-  "name": "聖学院大学",
-  "hp": "https://www.seigakuin-univ.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2163",
-  "name": "西武文理大学",
-  "hp": "https://www.bunri-c.ac.jp/univ/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2142",
-  "name": "東都大学",
-  "hp": "https://www.tohto.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2155",
-  "name": "東邦音楽大学",
-  "hp": "https://www.toho-music.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2156",
-  "name": "獨協大学",
-  "hp": "https://www.dokkyo.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2157",
-  "name": "日本工業大学",
-  "hp": "https://www.nit.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2143",
-  "name": "日本医療科学大学",
-  "hp": "https://www.nims.ac.jp/wp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2226",
-  "name": "日本栄養大学",
-  "hp": "https://www.eiyo.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2129",
-  "name": "日本保健医療大学",
-  "hp": null
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2168",
-  "name": "日本薬科大学",
-  "hp": "https://www.nichiyaku.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2145",
-  "name": "人間総合科学大学",
-  "hp": "https://www.human.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2158",
-  "name": "文教大学",
-  "hp": "https://www.bunkyo.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2162",
-  "name": "平成国際大学",
-  "hp": "https://www.hiu.ac.jp/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2146",
-  "name": "武蔵野学院大学",
-  "hp": "https://www.musashino.ac.jp/mgu/"
- },
- {
-  "pref": "埼玉",
-  "type": "私立",
-  "code": "2169",
-  "name": "ものつくり大学",
-  "hp": "https://www.iot.ac.jp/"
- },
- {
   "pref": "神奈川",
   "type": "国立",
   "code": "1170",
@@ -1439,7 +2307,7 @@
   "type": "私立",
   "code": "2348",
   "name": "中央医療大学",
-  "hp": null
+  "hp": ""
  },
  {
   "pref": "神奈川",
@@ -1517,5 +2385,3043 @@
   "code": "2323",
   "name": "横浜薬科大学",
   "hp": "https://www.hamayaku.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "国立",
+  "code": "1185",
+  "name": "上越教育大学",
+  "hp": "https://www.juen.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "国立",
+  "code": "1175",
+  "name": "長岡技術科学大学",
+  "hp": "https://www.nagaokaut.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "国立",
+  "code": "1180",
+  "name": "新潟大学",
+  "hp": "https://www.niigata-u.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "公立",
+  "code": "1551",
+  "name": "三条市立大学",
+  "hp": "https://www.sanjo-u.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "公立",
+  "code": "1546",
+  "name": "長岡造形大学",
+  "hp": "https://www.nagaoka-id.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "公立",
+  "code": "1544",
+  "name": "新潟県立大学",
+  "hp": "https://www.unii.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "公立",
+  "code": "1543",
+  "name": "新潟県立看護大学",
+  "hp": "https://www.niigata-cn.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2343",
+  "name": "開志専門職大学",
+  "hp": "https://www.kaishi-pu.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2332",
+  "name": "敬和学園大学",
+  "hp": "https://www.keiwa-c.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2331",
+  "name": "長岡大学",
+  "hp": "https://www.nagaokauniv.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2347",
+  "name": "長岡崇徳大学",
+  "hp": "https://sutoku-u.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2330",
+  "name": "新潟医療福祉大学",
+  "hp": "https://www.nuhw.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2334",
+  "name": "新潟科学大学",
+  "hp": "https://www.nupals.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2336",
+  "name": "新潟経営大学",
+  "hp": "https://www.niigataum.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2338",
+  "name": "新潟工科大学",
+  "hp": "https://www.niit.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2337",
+  "name": "新潟国際情報大学",
+  "hp": "https://www.nuis.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2333",
+  "name": "新潟産業大学",
+  "hp": "https://www.nsu.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2335",
+  "name": "新潟食料農業大学",
+  "hp": "https://nafu.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2339",
+  "name": "新潟青陵大学",
+  "hp": "https://www.n-seiryo.ac.jp/"
+ },
+ {
+  "pref": "新潟",
+  "type": "私立",
+  "code": "2340",
+  "name": "新潟リハビリテーション大学",
+  "hp": "https://nur.ac.jp/"
+ },
+ {
+  "pref": "富山",
+  "type": "国立",
+  "code": "1190",
+  "name": "富山大学",
+  "hp": "https://www.u-toyama.ac.jp/"
+ },
+ {
+  "pref": "富山",
+  "type": "公立",
+  "code": "1545",
+  "name": "富山県立大学",
+  "hp": "https://www.pu-toyama.ac.jp/"
+ },
+ {
+  "pref": "富山",
+  "type": "私立",
+  "code": "2346",
+  "name": "富山国際大学",
+  "hp": "https://www.tuins.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "国立",
+  "code": "1200",
+  "name": "金沢大学",
+  "hp": "https://www.kanazawa-u.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "公立",
+  "code": "1547",
+  "name": "石川県立大学",
+  "hp": "https://www.ishikawa-pu.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "公立",
+  "code": "1549",
+  "name": "石川県立看護大学",
+  "hp": "https://www.ishikawa-nu.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "公立",
+  "code": "1550",
+  "name": "金沢美術工芸大学",
+  "hp": "https://www.kanazawa-bidai.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "公立",
+  "code": "1548",
+  "name": "公立小松大学",
+  "hp": "https://www.komatsu-u.ac.jp"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2357",
+  "name": "金沢医科大学",
+  "hp": "https://www.kanazawa-med.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2362",
+  "name": "金沢学院大学",
+  "hp": "https://www.kanazawa-gu.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2359",
+  "name": "金沢工業大学",
+  "hp": "https://www.kanazawa-it.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2365",
+  "name": "かなざわ食マネジメント専門職大学",
+  "hp": "https://kanazawa-pu.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2358",
+  "name": "金沢星稜大学",
+  "hp": "https://www.seiryo-u.ac.jp/u/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2363",
+  "name": "金城大学",
+  "hp": "https://www.kinjo.ac.jp/ku/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2361",
+  "name": "北陸大学",
+  "hp": "https://www.hokuriku-u.ac.jp/"
+ },
+ {
+  "pref": "石川",
+  "type": "私立",
+  "code": "2360",
+  "name": "北陸学院大学",
+  "hp": "https://www.hokurikugakuin.ac.jp/univ/"
+ },
+ {
+  "pref": "福井",
+  "type": "国立",
+  "code": "1205",
+  "name": "福井大学",
+  "hp": "https://www.u-fukui.ac.jp/"
+ },
+ {
+  "pref": "福井",
+  "type": "公立",
+  "code": "1556",
+  "name": "敦賀市立看護大学",
+  "hp": "https://tsuruga-nu.ac.jp/"
+ },
+ {
+  "pref": "福井",
+  "type": "公立",
+  "code": "1555",
+  "name": "福井県立大学",
+  "hp": "https://www.fpu.ac.jp/"
+ },
+ {
+  "pref": "福井",
+  "type": "私立",
+  "code": "2374",
+  "name": "仁愛大学",
+  "hp": "https://www.jindai.ac.jp/"
+ },
+ {
+  "pref": "福井",
+  "type": "私立",
+  "code": "2371",
+  "name": "福井医療大学",
+  "hp": "https://www.fukui-hsu.ac.jp/"
+ },
+ {
+  "pref": "福井",
+  "type": "私立",
+  "code": "2372",
+  "name": "福井工業大学",
+  "hp": "https://www.fukui-ut.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "国立",
+  "code": "1215",
+  "name": "山梨大学",
+  "hp": "https://www.yamanashi.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "公立",
+  "code": "1560",
+  "name": "都留文科大学",
+  "hp": "https://www.tsuru.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "公立",
+  "code": "1561",
+  "name": "山梨県立大学",
+  "hp": "https://www.yamanashi-ken.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "私立",
+  "code": "2387",
+  "name": "健康科学大学",
+  "hp": "https://www.kenkoudai.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "私立",
+  "code": "2385",
+  "name": "身延山大学",
+  "hp": "https://www.min.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "私立",
+  "code": "2386",
+  "name": "山梨英和大学",
+  "hp": "https://www.yamanashi-eiwa.ac.jp/"
+ },
+ {
+  "pref": "山梨",
+  "type": "私立",
+  "code": "2384",
+  "name": "山梨学院大学",
+  "hp": "https://www.ygu.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "国立",
+  "code": "1225",
+  "name": "信州大学",
+  "hp": "https://www.shinshu-u.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "公立",
+  "code": "1567",
+  "name": "公立諏訪東京理科大学",
+  "hp": "https://www.sus.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "公立",
+  "code": "1563",
+  "name": "長野大学",
+  "hp": "https://www.nagano.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "公立",
+  "code": "1562",
+  "name": "長野県看護大学",
+  "hp": "https://www.nagano-nurs.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "公立",
+  "code": "1566",
+  "name": "長野県立大学",
+  "hp": "https://www.u-nagano.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2392",
+  "name": "佐久大学",
+  "hp": "https://www.saku.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2397",
+  "name": "清泉大学",
+  "hp": "https://u-seisen.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2398",
+  "name": "長野保健医療大学",
+  "hp": "https://shitoku.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2393",
+  "name": "松本大学",
+  "hp": "https://www.matsumoto-u.ac.jp/"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2394",
+  "name": "松本看護大学",
+  "hp": "https://www.matsutan.jp/nursing"
+ },
+ {
+  "pref": "長野",
+  "type": "私立",
+  "code": "2396",
+  "name": "松本歯科大学",
+  "hp": "https://www.mdu.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "国立",
+  "code": "1260",
+  "name": "岐阜大学",
+  "hp": "https://www.gifu-u.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "公立",
+  "code": "1564",
+  "name": "岐阜県立看護大学",
+  "hp": "https://www.gifu-cn.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "公立",
+  "code": "1565",
+  "name": "岐阜薬科大学",
+  "hp": "https://www.gifu-pu.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2408",
+  "name": "朝日大学",
+  "hp": "https://www.asahi-u.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2414",
+  "name": "岐阜医療科学大学",
+  "hp": "https://www.u-gifu-ms.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2407",
+  "name": "岐阜協立大学",
+  "hp": "https://www.gku.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2410",
+  "name": "岐阜聖徳学園大学",
+  "hp": "https://www.shotoku.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2409",
+  "name": "岐阜女子大学",
+  "hp": "https://gijodai.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2415",
+  "name": "コー・イノベーション大学",
+  "hp": "https://coiu.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2413",
+  "name": "中部学院大学",
+  "hp": "https://www.chubu-gu.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2411",
+  "name": "東海学院大学",
+  "hp": "https://tokaigakuin-u.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2405",
+  "name": "日本保健大学",
+  "hp": "https://www.gifuhoken.ac.jp/"
+ },
+ {
+  "pref": "岐阜",
+  "type": "私立",
+  "code": "2412",
+  "name": "ＹＩＣ中京学院大学",
+  "hp": "https://www.chukyogakuin-u.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "国立",
+  "code": "1230",
+  "name": "静岡大学",
+  "hp": "https://www.shizuoka.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "国立",
+  "code": "1235",
+  "name": "浜松医科大学",
+  "hp": "https://www.hama-med.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "公立",
+  "code": "1570",
+  "name": "静岡県立大学",
+  "hp": "https://www.u-shizuoka-ken.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "公立",
+  "code": "1572",
+  "name": "静岡県立農林環境専門職大学",
+  "hp": "https://shizuoka-norin-u.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "公立",
+  "code": "1571",
+  "name": "静岡文化芸術大学",
+  "hp": "https://www.suac.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2429",
+  "name": "静岡英和学院大学",
+  "hp": "https://www.shizuoka-eiwa.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2426",
+  "name": "静岡産業大学",
+  "hp": "https://www.ssu.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2420",
+  "name": "静岡福祉大学",
+  "hp": "https://www.suw.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2422",
+  "name": "静岡理工科大学",
+  "hp": "https://www.sist.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2423",
+  "name": "聖隷クリストファー大学",
+  "hp": "https://www.seirei.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2427",
+  "name": "常葉大学",
+  "hp": "https://www.tokoha-u.ac.jp/"
+ },
+ {
+  "pref": "静岡",
+  "type": "私立",
+  "code": "2421",
+  "name": "浜松学院大学",
+  "hp": "https://hamagaku.ac.jp/hgu/"
+ },
+ {
+  "pref": "愛知",
+  "type": "国立",
+  "code": "1240",
+  "name": "愛知教育大学",
+  "hp": "https://www.aichi-edu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "国立",
+  "code": "1245",
+  "name": "豊橋技術科学大学",
+  "hp": "https://www.tut.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "国立",
+  "code": "1250",
+  "name": "名古屋大学",
+  "hp": "https://www.nagoya-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "国立",
+  "code": "1255",
+  "name": "名古屋工業大学",
+  "hp": "https://www.nitech.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "公立",
+  "code": "1575",
+  "name": "愛知県立大学",
+  "hp": "https://www.aichi-pu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "公立",
+  "code": "1580",
+  "name": "愛知県立芸術大学",
+  "hp": "https://www.aichi-fam-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "公立",
+  "code": "1585",
+  "name": "名古屋市立大学",
+  "hp": "https://www.nagoya-cu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2436",
+  "name": "愛知大学",
+  "hp": "https://www.aichi-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2438",
+  "name": "愛知医科大学",
+  "hp": "https://www.aichi-med-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2424",
+  "name": "愛知医療学院大学",
+  "hp": "https://amcr.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2437",
+  "name": "愛知学院大学",
+  "hp": "https://www.agu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2442",
+  "name": "愛知学泉大学",
+  "hp": "https://www.gakusen.ac.jp/u/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2439",
+  "name": "愛知工業大学",
+  "hp": "https://www.ait.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2440",
+  "name": "愛知産業大学",
+  "hp": "https://www.asu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2441",
+  "name": "愛知淑徳大学",
+  "hp": "https://www.aasa.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2472",
+  "name": "愛知東邦大学",
+  "hp": "https://www.aichi-toho.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2463",
+  "name": "愛知みずほ大学",
+  "hp": "https://www.mizuho-c.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2430",
+  "name": "一宮研伸大学",
+  "hp": "https://www.ikc.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2467",
+  "name": "桜花学園大学",
+  "hp": "https://www.ohkagakuen-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2432",
+  "name": "岡崎大学",
+  "hp": "https://www.okazaki.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2443",
+  "name": "金城学院大学",
+  "hp": "https://www.kinjo-u.ac.jp/ja/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2447",
+  "name": "至学館大学",
+  "hp": "https://www.sgk.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2431",
+  "name": "修文大学",
+  "hp": "https://www.shubun.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2444",
+  "name": "椙山女学園大学",
+  "hp": "https://www.sugiyama-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2434",
+  "name": "星城大学",
+  "hp": "https://www.seijoh-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2445",
+  "name": "大同大学",
+  "hp": "https://www.daido-it.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2446",
+  "name": "中京大学",
+  "hp": "https://www.chukyo-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2448",
+  "name": "中部大学",
+  "hp": "https://www.chubu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2464",
+  "name": "東海学園大学",
+  "hp": "https://www.tokaigakuen-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2449",
+  "name": "同朋大学",
+  "hp": "https://www.doho.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2450",
+  "name": "豊田工業大学",
+  "hp": "https://www.toyota-ti.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2465",
+  "name": "豊橋創造大学",
+  "hp": "https://www.sozo.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2457",
+  "name": "名古屋葵大学",
+  "hp": "https://www.nagoya-aoi.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2451",
+  "name": "名古屋音楽大学",
+  "hp": "https://www.meion.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2452",
+  "name": "名古屋外国語大学",
+  "hp": "https://www.nufs.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2453",
+  "name": "名古屋学院大学",
+  "hp": "https://www.ngu.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2435",
+  "name": "名古屋学芸大学",
+  "hp": "https://www.nuas.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2454",
+  "name": "名古屋経済大学",
+  "hp": "https://www.nagoya-ku.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2455",
+  "name": "名古屋芸術大学",
+  "hp": "https://www.nua.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2470",
+  "name": "名古屋産業大学",
+  "hp": "https://www.nagoya-su.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2456",
+  "name": "名古屋商科大学",
+  "hp": "https://www.nucba.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2458",
+  "name": "名古屋造形大学",
+  "hp": "https://www.nzu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2468",
+  "name": "名古屋文理大学",
+  "hp": "https://www.nagoya-bunri.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2460",
+  "name": "南山大学",
+  "hp": "https://www.nanzan-u.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2433",
+  "name": "日本赤十字豊田看護大学",
+  "hp": "https://www.rctoyota.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2461",
+  "name": "日本福祉大学",
+  "hp": "https://www.n-fukushi.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2471",
+  "name": "人間環境大学",
+  "hp": "https://www.uhe.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2459",
+  "name": "藤田医科大学",
+  "hp": "https://www.fujita-hu.ac.jp/"
+ },
+ {
+  "pref": "愛知",
+  "type": "私立",
+  "code": "2462",
+  "name": "名城大学",
+  "hp": "https://www.meijo-u.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "国立",
+  "code": "1265",
+  "name": "三重大学",
+  "hp": "https://www.mie-u.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "公立",
+  "code": "1586",
+  "name": "三重県立看護大学",
+  "hp": "https://www.mcn.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "私立",
+  "code": "2473",
+  "name": "皇學館大学",
+  "hp": "https://www.kogakkan-u.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "私立",
+  "code": "2477",
+  "name": "鈴鹿大学",
+  "hp": "https://www.suzuka.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "私立",
+  "code": "2474",
+  "name": "鈴鹿医療科学大学",
+  "hp": "https://www.suzuka-u.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "私立",
+  "code": "2476",
+  "name": "四日市大学",
+  "hp": "https://www.yokkaichi-u.ac.jp/"
+ },
+ {
+  "pref": "三重",
+  "type": "私立",
+  "code": "2478",
+  "name": "四日市看護医療大学",
+  "hp": "https://www.y-nm.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "国立",
+  "code": "1270",
+  "name": "滋賀大学",
+  "hp": "https://www.shiga-u.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "国立",
+  "code": "1275",
+  "name": "滋賀医科大学",
+  "hp": "https://www.shiga-med.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "公立",
+  "code": "1587",
+  "name": "滋賀県立大学",
+  "hp": "https://www.usp.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2481",
+  "name": "成安造形大学",
+  "hp": "https://www.seian.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2483",
+  "name": "聖泉大学",
+  "hp": "https://www.seisen.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2480",
+  "name": "長浜バイオ大学",
+  "hp": "https://www.nagahama-i-bio.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2479",
+  "name": "びわこ学院大学",
+  "hp": "https://www.biwakogakuin.ac.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2484",
+  "name": "びわこ成蹊スポーツ大学",
+  "hp": "https://biwako-seikei.jp/"
+ },
+ {
+  "pref": "滋賀",
+  "type": "私立",
+  "code": "2599",
+  "name": "びわこリハビリテーション専門職大学",
+  "hp": "https://bpur.aino.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "国立",
+  "code": "1280",
+  "name": "京都大学",
+  "hp": "https://www.kyoto-u.ac.jp/ja"
+ },
+ {
+  "pref": "京都",
+  "type": "国立",
+  "code": "1285",
+  "name": "京都教育大学",
+  "hp": "https://www.kyokyo-u.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "国立",
+  "code": "1290",
+  "name": "京都工芸繊維大学",
+  "hp": "https://www.kit.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "公立",
+  "code": "1590",
+  "name": "京都市立芸術大学",
+  "hp": "https://www.kcua.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "公立",
+  "code": "1595",
+  "name": "京都府立大学",
+  "hp": "https://www.kpu.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "公立",
+  "code": "1600",
+  "name": "京都府立医科大学",
+  "hp": "https://www.kpu-m.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "公立",
+  "code": "1597",
+  "name": "福知山公立大学",
+  "hp": "https://www.fukuchiyama.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2487",
+  "name": "大谷大学",
+  "hp": "https://www.otani.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2486",
+  "name": "京都医療科学大学",
+  "hp": "https://www.kyoto-msc.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2488",
+  "name": "京都外国語大学",
+  "hp": "https://www.kufs.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2597",
+  "name": "京都看護大学",
+  "hp": "https://www.kyotokango.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2493",
+  "name": "京都芸術大学",
+  "hp": "https://www.kyoto-art.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2495",
+  "name": "京都光華大学",
+  "hp": "https://www.koka.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2489",
+  "name": "京都産業大学",
+  "hp": "https://www.kyoto-su.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2491",
+  "name": "京都女子大学",
+  "hp": "https://www.kyoto-wu.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2492",
+  "name": "京都精華大学",
+  "hp": "https://www.kyoto-seika.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2490",
+  "name": "京都先端科学大学",
+  "hp": "https://www.kuas.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2497",
+  "name": "京都橘大学",
+  "hp": "https://www.tachibana-u.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2475",
+  "name": "京都美術工芸大学",
+  "hp": "https://www.kyobi.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2506",
+  "name": "京都文教大学",
+  "hp": "https://www.kbu.ac.jp/kbu/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2494",
+  "name": "京都薬科大学",
+  "hp": "https://www.kyoto-phu.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2508",
+  "name": "嵯峨美術大学",
+  "hp": "https://www.kyoto-saga.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2496",
+  "name": "種智院大学",
+  "hp": "https://www.shuchiin.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2498",
+  "name": "同志社大学",
+  "hp": "https://www.doshisha.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2499",
+  "name": "同志社女子大学",
+  "hp": "https://www.dwc.doshisha.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2502",
+  "name": "花園大学",
+  "hp": "https://www.hanazono.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2501",
+  "name": "佛教大学",
+  "hp": "https://www.bukkyo-u.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2482",
+  "name": "平安女学院大学",
+  "hp": "https://www.heian.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2503",
+  "name": "明治国際医療大学",
+  "hp": "https://www.meiji-u.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2504",
+  "name": "立命館大学",
+  "hp": "https://www.ritsumei.ac.jp/"
+ },
+ {
+  "pref": "京都",
+  "type": "私立",
+  "code": "2505",
+  "name": "龍谷大学",
+  "hp": "https://www.ryukoku.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "国立",
+  "code": "1295",
+  "name": "大阪大学",
+  "hp": "https://www.osaka-u.ac.jp/ja"
+ },
+ {
+  "pref": "大阪",
+  "type": "国立",
+  "code": "1305",
+  "name": "大阪教育大学",
+  "hp": "https://osaka-kyoiku.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "公立",
+  "code": "1615",
+  "name": "大阪公立大学",
+  "hp": "https://www.omu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2540",
+  "name": "藍野大学",
+  "hp": "https://univ.aino.ac.jp/index2.php"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2554",
+  "name": "和泉大学",
+  "hp": "https://www.kawasakigakuen.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2532",
+  "name": "追手門学院大学",
+  "hp": "https://www.otemon.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2511",
+  "name": "大阪青山大学",
+  "hp": "https://www.osaka-aoyama.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2516",
+  "name": "大阪医科薬科大学",
+  "hp": "https://www.ompu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2530",
+  "name": "大阪医療大学",
+  "hp": "https://iryou.osaka-geidai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2531",
+  "name": "大阪大谷大学",
+  "hp": "https://www.osaka-ohtani.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2517",
+  "name": "大阪音楽大学",
+  "hp": "https://www.daion.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2518",
+  "name": "大阪学院大学",
+  "hp": "https://www.osaka-gu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2549",
+  "name": "大阪観光大学",
+  "hp": "https://www.tourism.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2519",
+  "name": "大阪経済大学",
+  "hp": "https://www.osaka-ue.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2520",
+  "name": "大阪経済法科大学",
+  "hp": "https://www.keiho-u.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2522",
+  "name": "大阪芸術大学",
+  "hp": "https://www.osaka-geidai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2523",
+  "name": "大阪工業大学",
+  "hp": "https://www.oit.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2524",
+  "name": "大阪国際大学",
+  "hp": "https://www.oiu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2525",
+  "name": "大阪産業大学",
+  "hp": "https://www.osaka-sandai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2521",
+  "name": "大阪歯科大学",
+  "hp": "https://www.osaka-dent.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2526",
+  "name": "大阪樟蔭女子大学",
+  "hp": "https://www.osaka-shoin.ac.jp/univ/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2528",
+  "name": "大阪商業大学",
+  "hp": "https://ouc.daishodai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2512",
+  "name": "大阪女学院大学",
+  "hp": "https://www.wilmina.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2608",
+  "name": "大阪信愛学院大学",
+  "hp": "https://www.osgu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2513",
+  "name": "大阪成蹊大学",
+  "hp": "https://univ.osaka-seikei.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2553",
+  "name": "大阪総合保育大学",
+  "hp": "https://soho.jonan.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2527",
+  "name": "大阪体育大学",
+  "hp": "https://www.ouhs.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2529",
+  "name": "大阪電気通信大学",
+  "hp": "https://www.osakac.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2548",
+  "name": "大阪常磐会大学",
+  "hp": "https://www.osaka-tokiwakai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2515",
+  "name": "大阪人間科学大学",
+  "hp": "https://www.ohs.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2627",
+  "name": "大阪物療大学",
+  "hp": "https://www.butsuryo.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2485",
+  "name": "大阪保健医療大学",
+  "hp": "https://ohsu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2596",
+  "name": "大阪行岡医療大学",
+  "hp": "https://www.yukioka-u.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2533",
+  "name": "関西大学",
+  "hp": "https://www.kansai-u.ac.jp/ja/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2534",
+  "name": "関西医科大学",
+  "hp": "https://www.kmu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2550",
+  "name": "関西医療大学",
+  "hp": "https://www.kansai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2535",
+  "name": "関西外国語大学",
+  "hp": "https://www.kansaigaidai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2546",
+  "name": "関西福祉科学大学",
+  "hp": "https://www.fuksi-kagk-u.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2536",
+  "name": "近畿大学",
+  "hp": "https://www.kindai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2556",
+  "name": "滋慶医療科学大学",
+  "hp": "https://www.juhs.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2510",
+  "name": "四條畷学園大学",
+  "hp": "https://un.shijonawate-gakuen.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2537",
+  "name": "四天王寺大学",
+  "hp": "https://www.shitennoji.ac.jp/ibu/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2538",
+  "name": "摂南大学",
+  "hp": "https://www.setsunan.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2551",
+  "name": "千里金蘭大学",
+  "hp": "https://www.kinran.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2539",
+  "name": "相愛大学",
+  "hp": "https://www.soai.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2547",
+  "name": "太成学院大学",
+  "hp": "https://www.tgu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2572",
+  "name": "宝塚大学",
+  "hp": "https://www.takara-univ.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2541",
+  "name": "帝塚山学院大学",
+  "hp": "https://www.tezuka-gu.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2542",
+  "name": "梅花女子大学",
+  "hp": "https://www.baika.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2514",
+  "name": "羽衣国際大学",
+  "hp": "https://www.hagoromo.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2543",
+  "name": "阪南大学",
+  "hp": "https://www.hannan-u.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2552",
+  "name": "東大阪大学",
+  "hp": "https://www.higashiosaka.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2544",
+  "name": "桃山学院大学",
+  "hp": "https://www.andrew.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2509",
+  "name": "森ノ宮医療大学",
+  "hp": "https://www.morinomiya-u.ac.jp/"
+ },
+ {
+  "pref": "大阪",
+  "type": "私立",
+  "code": "2598",
+  "name": "大和大学",
+  "hp": "https://www.yamato-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "国立",
+  "code": "1310",
+  "name": "神戸大学",
+  "hp": "https://www.kobe-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "国立",
+  "code": "1320",
+  "name": "兵庫教育大学",
+  "hp": "https://www.hyogo-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "公立",
+  "code": "1628",
+  "name": "芸術文化観光専門職大学",
+  "hp": "https://www.at-hyogo.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "公立",
+  "code": "1620",
+  "name": "神戸市外国語大学",
+  "hp": "https://www.kobe-cufs.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "公立",
+  "code": "1619",
+  "name": "神戸市看護大学",
+  "hp": "https://www.kobe-ccn.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "公立",
+  "code": "1627",
+  "name": "兵庫県立大学",
+  "hp": "https://www.u-hyogo.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2555",
+  "name": "芦屋大学",
+  "hp": "https://www.ashiya-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2557",
+  "name": "大手前大学",
+  "hp": "https://www.otemae.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2583",
+  "name": "関西看護医療大学",
+  "hp": "https://www.kki.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2581",
+  "name": "関西国際大学",
+  "hp": "https://www.kuins.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2580",
+  "name": "関西福祉大学",
+  "hp": "https://www.kusw.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2558",
+  "name": "関西学院大学",
+  "hp": "https://www.kwansei.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2559",
+  "name": "甲南大学",
+  "hp": "https://www.konan-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2561",
+  "name": "甲南女子大学",
+  "hp": "https://www.konan-wu.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2592",
+  "name": "神戸医療未来大学",
+  "hp": "https://www.kinwu.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2563",
+  "name": "神戸学院大学",
+  "hp": "https://www.kobegakuin.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2564",
+  "name": "神戸芸術工科大学",
+  "hp": "https://www.kobe-du.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2575",
+  "name": "神戸国際大学",
+  "hp": "https://www.kobe-kiu.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2568",
+  "name": "神戸松蔭大学",
+  "hp": "https://www.shoin.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2565",
+  "name": "神戸女学院大学",
+  "hp": "https://www.kobe-c.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2566",
+  "name": "神戸女子大学",
+  "hp": "https://www.yg.kobe-wu.ac.jp/wu/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2578",
+  "name": "神戸親和大学",
+  "hp": "https://www.kobe-shinwa.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2594",
+  "name": "神戸常盤大学",
+  "hp": "https://www.kobe-tokiwa.ac.jp/univ/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2567",
+  "name": "神戸薬科大学",
+  "hp": "https://www.kobepharma-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2571",
+  "name": "園田学園大学",
+  "hp": "https://www.sonoda-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2593",
+  "name": "宝塚医療大学",
+  "hp": "https://www.tumh.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2586",
+  "name": "姫路大学",
+  "hp": "https://koutoku.ac.jp/himeji/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2573",
+  "name": "姫路獨協大学",
+  "hp": "https://www.himeji-du.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2579",
+  "name": "兵庫大学",
+  "hp": "https://www.hyogo-dai.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2574",
+  "name": "兵庫医科大学",
+  "hp": "https://www.hyo-med.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2576",
+  "name": "武庫川大学",
+  "hp": "https://www.mukogawa-u.ac.jp/"
+ },
+ {
+  "pref": "兵庫",
+  "type": "私立",
+  "code": "2577",
+  "name": "流通科学大学",
+  "hp": "https://www.umds.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "国立",
+  "code": "1325",
+  "name": "奈良教育大学",
+  "hp": "https://www.nara-edu.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "国立",
+  "code": "1330",
+  "name": "奈良女子大学",
+  "hp": "https://www.nara-wu.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "公立",
+  "code": "1640",
+  "name": "奈良県立大学",
+  "hp": "https://www.narapu.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "公立",
+  "code": "1635",
+  "name": "奈良県立医科大学",
+  "hp": "https://www.naramed-u.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "私立",
+  "code": "2587",
+  "name": "畿央大学",
+  "hp": "https://www.kio.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "私立",
+  "code": "2588",
+  "name": "帝塚山大学",
+  "hp": "https://www.tezukayama-u.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "私立",
+  "code": "2589",
+  "name": "天理大学",
+  "hp": "https://www.tenri-u.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "私立",
+  "code": "2590",
+  "name": "奈良大学",
+  "hp": "https://www.nara-u.ac.jp/"
+ },
+ {
+  "pref": "奈良",
+  "type": "私立",
+  "code": "2591",
+  "name": "奈良学園大学",
+  "hp": "https://www.naragakuen-u.jp/"
+ },
+ {
+  "pref": "和歌山",
+  "type": "国立",
+  "code": "1335",
+  "name": "和歌山大学",
+  "hp": "https://www.wakayama-u.ac.jp/"
+ },
+ {
+  "pref": "和歌山",
+  "type": "公立",
+  "code": "1645",
+  "name": "和歌山県立医科大学",
+  "hp": "https://www.wakayama-med.ac.jp/"
+ },
+ {
+  "pref": "和歌山",
+  "type": "私立",
+  "code": "2602",
+  "name": "高野山大学",
+  "hp": "https://www.koyasan-u.ac.jp/"
+ },
+ {
+  "pref": "和歌山",
+  "type": "私立",
+  "code": "2607",
+  "name": "和歌山信愛大学",
+  "hp": "https://www.wsu.ac.jp/"
+ },
+ {
+  "pref": "和歌山",
+  "type": "私立",
+  "code": "2606",
+  "name": "和歌山リハビリテーション専門職大学",
+  "hp": "https://wakayama.kyowa.ac.jp/"
+ },
+ {
+  "pref": "鳥取",
+  "type": "国立",
+  "code": "1340",
+  "name": "鳥取大学",
+  "hp": "https://www.tottori-u.ac.jp/"
+ },
+ {
+  "pref": "鳥取",
+  "type": "公立",
+  "code": "1646",
+  "name": "公立鳥取環境大学",
+  "hp": "https://www.kankyo-u.ac.jp/"
+ },
+ {
+  "pref": "鳥取",
+  "type": "私立",
+  "code": "2605",
+  "name": "鳥取看護大学",
+  "hp": "https://www.tcn.ac.jp/"
+ },
+ {
+  "pref": "島根",
+  "type": "国立",
+  "code": "1345",
+  "name": "島根大学",
+  "hp": "https://www.shimane-u.ac.jp/"
+ },
+ {
+  "pref": "島根",
+  "type": "公立",
+  "code": "1647",
+  "name": "島根県立大学",
+  "hp": "https://www.u-shimane.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "国立",
+  "code": "1355",
+  "name": "岡山大学",
+  "hp": "https://www.okayama-u.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "公立",
+  "code": "1648",
+  "name": "岡山県立大学",
+  "hp": "https://www.oka-pu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "公立",
+  "code": "1649",
+  "name": "新見公立大学",
+  "hp": "https://www.niimi-u.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2601",
+  "name": "岡山医療専門職大学",
+  "hp": "https://opu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2613",
+  "name": "岡山商科大学",
+  "hp": "https://www.osu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2614",
+  "name": "岡山理科大学",
+  "hp": "https://www.ous.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2615",
+  "name": "川崎医科大学",
+  "hp": "https://m.kawasaki-m.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2616",
+  "name": "川崎医療福祉大学",
+  "hp": "https://w.kawasaki-m.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2626",
+  "name": "環太平洋大学",
+  "hp": "https://ipu-japan.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2617",
+  "name": "吉備国際大学",
+  "hp": "https://kiui.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2623",
+  "name": "倉敷芸術科学大学",
+  "hp": "https://www.kusa.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2618",
+  "name": "くらしき作陽大学",
+  "hp": "https://www.ksu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2622",
+  "name": "山陽学園大学",
+  "hp": "https://www.sguc.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2619",
+  "name": "就実大学",
+  "hp": "https://www.shujitsu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2625",
+  "name": "中国学園大学",
+  "hp": "https://www.cjc.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2620",
+  "name": "ノートルダム清心女子大学",
+  "hp": "https://www.ndsu.ac.jp/"
+ },
+ {
+  "pref": "岡山",
+  "type": "私立",
+  "code": "2621",
+  "name": "美作大学",
+  "hp": "https://mimasaka.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "国立",
+  "code": "1360",
+  "name": "広島大学",
+  "hp": "https://www.hiroshima-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "公立",
+  "code": "1660",
+  "name": "叡啓大学",
+  "hp": "https://www.eikei.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "公立",
+  "code": "1653",
+  "name": "尾道市立大学",
+  "hp": "https://www.onomichi-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "公立",
+  "code": "1656",
+  "name": "県立広島大学",
+  "hp": "https://www.pu-hiroshima.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "公立",
+  "code": "1658",
+  "name": "広島市立大学",
+  "hp": "https://www.hiroshima-cu.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "公立",
+  "code": "1659",
+  "name": "福山市立大学",
+  "hp": "https://www.fcu.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2632",
+  "name": "エリザベト音楽大学",
+  "hp": "https://www.eum.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2646",
+  "name": "日本赤十字広島看護大学",
+  "hp": "https://www.jrchcn.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2641",
+  "name": "比治山大学",
+  "hp": "https://www.hijiyama-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2633",
+  "name": "広島経済大学",
+  "hp": "https://www.hue.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2634",
+  "name": "広島工業大学",
+  "hp": "https://www.it-hiroshima.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2644",
+  "name": "広島国際大学",
+  "hp": "https://www.hirokoku-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2635",
+  "name": "広島修道大学",
+  "hp": "https://www.shudo-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2647",
+  "name": "広島都市学園大学",
+  "hp": "https://www.hcu.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2643",
+  "name": "広島文化学園大学",
+  "hp": "https://www.hbg.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2638",
+  "name": "広島文教大学",
+  "hp": "https://www.h-bunkyo.ac.jp/university/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2639",
+  "name": "福山大学",
+  "hp": "https://www.fukuyama-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2642",
+  "name": "福山平成大学",
+  "hp": "https://www.heisei-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2640",
+  "name": "安田女子大学",
+  "hp": "https://www.yasuda-u.ac.jp/"
+ },
+ {
+  "pref": "広島",
+  "type": "私立",
+  "code": "2636",
+  "name": "ＹＩＣ学院大学",
+  "hp": "https://www.hju.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "国立",
+  "code": "1365",
+  "name": "山口大学",
+  "hp": "https://www.yamaguchi-u.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "公立",
+  "code": "1661",
+  "name": "山陽小野田市立山口東京理科大学",
+  "hp": "https://www.socu.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "公立",
+  "code": "1665",
+  "name": "下関市立大学",
+  "hp": "https://www.shimonoseki-cu.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "公立",
+  "code": "1666",
+  "name": "周南公立大学",
+  "hp": "https://www.shunan-u.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "公立",
+  "code": "1663",
+  "name": "山口県立大学",
+  "hp": "https://www.yamaguchi-pu.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "私立",
+  "code": "2656",
+  "name": "宇部フロンティア大学",
+  "hp": "https://www.frontier-u.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "私立",
+  "code": "2655",
+  "name": "至誠館大学",
+  "hp": "https://www.shiseikan.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "私立",
+  "code": "2652",
+  "name": "東亜大学",
+  "hp": "https://www.toua-u.ac.jp/"
+ },
+ {
+  "pref": "山口",
+  "type": "私立",
+  "code": "2653",
+  "name": "梅光学院大学",
+  "hp": "https://www.baiko.ac.jp/university/"
+ },
+ {
+  "pref": "山口",
+  "type": "私立",
+  "code": "2657",
+  "name": "山口学芸大学",
+  "hp": "https://www.y-gakugei.ac.jp/"
+ },
+ {
+  "pref": "徳島",
+  "type": "国立",
+  "code": "1370",
+  "name": "徳島大学",
+  "hp": "https://www.tokushima-u.ac.jp/"
+ },
+ {
+  "pref": "徳島",
+  "type": "国立",
+  "code": "1375",
+  "name": "鳴門教育大学",
+  "hp": "https://www.naruto-u.ac.jp/"
+ },
+ {
+  "pref": "徳島",
+  "type": "私立",
+  "code": "2664",
+  "name": "四国大学",
+  "hp": "https://www.shikoku-u.ac.jp/"
+ },
+ {
+  "pref": "徳島",
+  "type": "私立",
+  "code": "2665",
+  "name": "徳島文理大学",
+  "hp": "https://www.bunri-u.ac.jp/"
+ },
+ {
+  "pref": "香川",
+  "type": "国立",
+  "code": "1380",
+  "name": "香川大学",
+  "hp": "https://www.kagawa-u.ac.jp/"
+ },
+ {
+  "pref": "香川",
+  "type": "公立",
+  "code": "1667",
+  "name": "香川県立保健医療大学",
+  "hp": "https://www.kagawa-puhs.ac.jp/"
+ },
+ {
+  "pref": "香川",
+  "type": "私立",
+  "code": "2676",
+  "name": "四国学院大学",
+  "hp": "https://www.sg-u.ac.jp/"
+ },
+ {
+  "pref": "香川",
+  "type": "私立",
+  "code": "2677",
+  "name": "高松大学",
+  "hp": "https://www.takamatsu-u.ac.jp/"
+ },
+ {
+  "pref": "愛媛",
+  "type": "国立",
+  "code": "1390",
+  "name": "愛媛大学",
+  "hp": "https://www.ehime-u.ac.jp/"
+ },
+ {
+  "pref": "愛媛",
+  "type": "公立",
+  "code": "1668",
+  "name": "愛媛県立医療技術大学",
+  "hp": "https://www.epu.ac.jp/"
+ },
+ {
+  "pref": "愛媛",
+  "type": "私立",
+  "code": "2687",
+  "name": "聖カタリナ大学",
+  "hp": "https://www.catherine.ac.jp/"
+ },
+ {
+  "pref": "愛媛",
+  "type": "私立",
+  "code": "2688",
+  "name": "松山大学",
+  "hp": "https://www.matsuyama-u.ac.jp/"
+ },
+ {
+  "pref": "愛媛",
+  "type": "私立",
+  "code": "2689",
+  "name": "松山東雲女子大学",
+  "hp": "https://college.shinonome.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "国立",
+  "code": "1395",
+  "name": "高知大学",
+  "hp": "https://www.kochi-u.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "公立",
+  "code": "1670",
+  "name": "高知県立大学",
+  "hp": "https://www.u-kochi.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "公立",
+  "code": "1671",
+  "name": "高知工科大学",
+  "hp": "https://www.kochi-tech.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "私立",
+  "code": "2691",
+  "name": "高知学園大学",
+  "hp": "https://www.kochi-gc.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "私立",
+  "code": "2692",
+  "name": "高知健康科学大学",
+  "hp": "https://ko-ken-k3.ac.jp/"
+ },
+ {
+  "pref": "高知",
+  "type": "私立",
+  "code": "2690",
+  "name": "高知リハビリテーション専門職大学",
+  "hp": "https://kpur.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "国立",
+  "code": "1405",
+  "name": "九州大学",
+  "hp": "https://www.kyushu-u.ac.jp/ja/"
+ },
+ {
+  "pref": "福岡",
+  "type": "国立",
+  "code": "1415",
+  "name": "九州工業大学",
+  "hp": "https://www.kyutech.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "国立",
+  "code": "1420",
+  "name": "福岡教育大学",
+  "hp": "https://www.fukuoka-edu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "公立",
+  "code": "1675",
+  "name": "北九州市立大学",
+  "hp": "https://www.kitakyu-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "公立",
+  "code": "1680",
+  "name": "九州歯科大学",
+  "hp": "https://www.kyu-dent.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "公立",
+  "code": "1685",
+  "name": "福岡県立大学",
+  "hp": "https://www.fukuoka-pu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "公立",
+  "code": "1690",
+  "name": "福岡女子大学",
+  "hp": "http://www.fwu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2720",
+  "name": "九州栄養福祉大学",
+  "hp": "https://www.knwu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2700",
+  "name": "九州共立大学",
+  "hp": "https://www.kyukyo-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2716",
+  "name": "九州国際大学",
+  "hp": "https://www.kiu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2701",
+  "name": "九州産業大学",
+  "hp": "https://www.kyusan-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2718",
+  "name": "九州情報大学",
+  "hp": "https://www.kiis.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2702",
+  "name": "九州女子大学",
+  "hp": "https://www.kwuc.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2703",
+  "name": "久留米大学",
+  "hp": "https://www.kurume-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2704",
+  "name": "久留米工業大学",
+  "hp": "https://www.kurume-it.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2723",
+  "name": "産業医科大学",
+  "hp": "https://www.uoeh-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2728",
+  "name": "純真学園大学",
+  "hp": "https://www.junshin-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2705",
+  "name": "西南学院大学",
+  "hp": "https://www.seinan-gu.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2717",
+  "name": "西南女学院大学",
+  "hp": "https://www.seinan-jo.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2724",
+  "name": "聖マリア学院大学",
+  "hp": "https://www.st-mary.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2707",
+  "name": "第一薬科大学",
+  "hp": "https://www.daiichi-cps.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2708",
+  "name": "筑紫女学園大学",
+  "hp": "https://www.chikushi-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2710",
+  "name": "中村学園大学",
+  "hp": "https://www.nakamura-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2711",
+  "name": "西日本工業大学",
+  "hp": "https://www3.nishitech.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2722",
+  "name": "西日本看護医療大学",
+  "hp": "https://www.nnmc.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2721",
+  "name": "日本赤十字九州国際看護大学",
+  "hp": "https://www.jrckicn.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2706",
+  "name": "日本経済大学",
+  "hp": "https://www.jue.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2712",
+  "name": "福岡大学",
+  "hp": "https://www.fukuoka-u.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2709",
+  "name": "福岡看護大学",
+  "hp": "https://www.fdcnet.ac.jp/ncol/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2713",
+  "name": "福岡工業大学",
+  "hp": "https://www.fit.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2730",
+  "name": "福岡国際医療福祉大学",
+  "hp": "https://fiuhw.takagigakuen.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2726",
+  "name": "福岡国際音楽大学",
+  "hp": "https://fukuoka.takagigakuen.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2714",
+  "name": "福岡歯科大学",
+  "hp": "https://www.fdcnet.ac.jp/col/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2715",
+  "name": "福岡女学院大学",
+  "hp": "https://www.fukujo.ac.jp/university/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2725",
+  "name": "福岡女学院看護大学",
+  "hp": "https://ns.fukujo.ac.jp/"
+ },
+ {
+  "pref": "福岡",
+  "type": "私立",
+  "code": "2732",
+  "name": "令和健康科学大学",
+  "hp": "https://www.rhs-u.ac.jp/"
+ },
+ {
+  "pref": "佐賀",
+  "type": "国立",
+  "code": "1425",
+  "name": "佐賀大学",
+  "hp": "https://www.saga-u.ac.jp/"
+ },
+ {
+  "pref": "佐賀",
+  "type": "私立",
+  "code": "2733",
+  "name": "武雄アジア大学",
+  "hp": "https://www.ta-u.ac.jp/"
+ },
+ {
+  "pref": "佐賀",
+  "type": "私立",
+  "code": "2727",
+  "name": "西九州大学",
+  "hp": "https://www.nisikyu-u.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "国立",
+  "code": "1435",
+  "name": "長崎大学",
+  "hp": "https://www.nagasaki-u.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "公立",
+  "code": "1695",
+  "name": "長崎県立大学",
+  "hp": "https://sun.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2739",
+  "name": "活水大学",
+  "hp": "https://www.kwassui.ac.jp/university/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2743",
+  "name": "鎮西学院大学",
+  "hp": "https://www.wesleyan.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2742",
+  "name": "長崎外国語大学",
+  "hp": "https://www.nagasaki-gaigo.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2741",
+  "name": "長崎国際大学",
+  "hp": "https://www1.niu.ac.jp/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2740",
+  "name": "長崎純心大学",
+  "hp": "https://www.n-junshin.ac.jp/univ/"
+ },
+ {
+  "pref": "長崎",
+  "type": "私立",
+  "code": "2738",
+  "name": "長崎総合科学大学",
+  "hp": "https://www.nias.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "国立",
+  "code": "1440",
+  "name": "熊本大学",
+  "hp": "https://www.kumamoto-u.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "公立",
+  "code": "1700",
+  "name": "熊本県立大学",
+  "hp": "https://www.pu-kumamoto.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2755",
+  "name": "九州看護福祉大学",
+  "hp": "https://www.kyushu-ns.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2754",
+  "name": "九州ルーテル学院大学",
+  "hp": "https://www.klc.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2752",
+  "name": "熊本学園大学",
+  "hp": "https://www.kumagaku.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2757",
+  "name": "熊本保健科学大学",
+  "hp": "https://www.kumamoto-hsu.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2753",
+  "name": "尚絅大学",
+  "hp": "https://www.shokei-gakuen.ac.jp/univ/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2751",
+  "name": "崇城大学",
+  "hp": "https://www.sojo-u.ac.jp/"
+ },
+ {
+  "pref": "熊本",
+  "type": "私立",
+  "code": "2756",
+  "name": "平成音楽大学",
+  "hp": "https://www.heisei-music.ac.jp/"
+ },
+ {
+  "pref": "大分",
+  "type": "国立",
+  "code": "1445",
+  "name": "大分大学",
+  "hp": "https://www.oita-u.ac.jp/"
+ },
+ {
+  "pref": "大分",
+  "type": "公立",
+  "code": "1702",
+  "name": "大分県立看護科学大学",
+  "hp": "https://www.oita-nhs.ac.jp/"
+ },
+ {
+  "pref": "大分",
+  "type": "私立",
+  "code": "2764",
+  "name": "日本文理大学",
+  "hp": "https://www.nbu.ac.jp/"
+ },
+ {
+  "pref": "大分",
+  "type": "私立",
+  "code": "2765",
+  "name": "別府大学",
+  "hp": "https://www.beppu-u.ac.jp/"
+ },
+ {
+  "pref": "大分",
+  "type": "私立",
+  "code": "2766",
+  "name": "立命館アジア太平洋大学",
+  "hp": "https://www.apu.ac.jp/home/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "国立",
+  "code": "1455",
+  "name": "宮崎大学",
+  "hp": "https://www.miyazaki-u.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "公立",
+  "code": "1704",
+  "name": "宮崎県立看護大学",
+  "hp": "https://www.mpu.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "公立",
+  "code": "1703",
+  "name": "宮崎公立大学",
+  "hp": "https://www.miyazaki-mu.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "私立",
+  "code": "2779",
+  "name": "九州医療科学大学",
+  "hp": "https://www.phoenix.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "私立",
+  "code": "2776",
+  "name": "南九州大学",
+  "hp": "https://www.nankyudai.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "私立",
+  "code": "2778",
+  "name": "宮崎国際大学",
+  "hp": "https://www.miu.ac.jp/"
+ },
+ {
+  "pref": "宮崎",
+  "type": "私立",
+  "code": "2777",
+  "name": "宮崎産業経営大学",
+  "hp": "https://www.miyasankei-u.ac.jp/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "国立",
+  "code": "1465",
+  "name": "鹿児島大学",
+  "hp": "https://www.kagoshima-u.ac.jp/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "国立",
+  "code": "1470",
+  "name": "鹿屋体育大学",
+  "hp": "https://www.nifs-k.ac.jp/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "私立",
+  "code": "2788",
+  "name": "鹿児島国際大学",
+  "hp": "https://www.iuk.ac.jp/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "私立",
+  "code": "2791",
+  "name": "鹿児島純心大学",
+  "hp": "https://www.k-junshin.ac.jp/jundai/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "私立",
+  "code": "2789",
+  "name": "志學館大学",
+  "hp": "https://www.shigakukan.ac.jp/"
+ },
+ {
+  "pref": "鹿児島",
+  "type": "私立",
+  "code": "2790",
+  "name": "第一工科大学",
+  "hp": "https://www.daiichi-koudai.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "国立",
+  "code": "1475",
+  "name": "琉球大学",
+  "hp": "https://www.u-ryukyu.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "公立",
+  "code": "1706",
+  "name": "沖縄県立看護大学",
+  "hp": "https://www.okinawa-nurs.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "公立",
+  "code": "1705",
+  "name": "沖縄県立芸術大学",
+  "hp": "https://www.okigei.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "公立",
+  "code": "1710",
+  "name": "名桜大学",
+  "hp": "https://www.meio-u.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "私立",
+  "code": "2802",
+  "name": "沖縄大学",
+  "hp": "https://www.okinawa-u.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "私立",
+  "code": "2804",
+  "name": "沖縄キリスト教学院大学",
+  "hp": "https://www.ocjc.ac.jp/"
+ },
+ {
+  "pref": "沖縄",
+  "type": "私立",
+  "code": "2801",
+  "name": "沖縄国際大学",
+  "hp": "https://www.okiu.ac.jp/"
  }
 ]

@@ -35,15 +35,15 @@
         <p class="hint">複数選ぶと「どれかに当てはまる」学部が対象になります。</p>
       </div>
 
-      <div class="fgroup two">
-        <div>
-          <div class="fhead"><span>都県</span></div>
-          <div id="f-pref" class="chips"></div>
-        </div>
-        <div>
-          <div class="fhead"><span>設置</span></div>
-          <div id="f-type" class="chips"></div>
-        </div>
+      <div class="fgroup">
+        <div class="fhead"><span>地域　<span id="pref-sum" class="time-label"></span></span><span><button class="link" data-pref="near" type="button">山梨と近くの都県</button>　<button class="link" data-pref="all" type="button">全国</button></span></div>
+        <div id="f-region" class="chips"></div>
+        <details class="pref-detail"><summary class="hint">都道府県ごとに選ぶ</summary><div id="f-pref"></div></details>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><span>設置</span></div>
+        <div id="f-type" class="chips"></div>
       </div>
 
       <div class="fgroup">
@@ -64,8 +64,8 @@
 
       <div class="fgroup">
         <div class="fhead"><span>都留高校からの所要時間</span><span id="time-label" class="time-label"></span></div>
-        <input id="f-time" type="range" min="30" max="300" step="15" value="300">
-        <div class="range-scale"><span>30分</span><span>1時間</span><span>2時間</span><span>3時間</span><span>5時間</span></div>
+        <input id="f-time" type="range" min="30" max="480" step="30" value="480">
+        <div class="range-scale"><span>30分</span><span>2時間</span><span>4時間</span><span>6時間</span><span>制限なし</span></div>
       </div>
     </section>
 
