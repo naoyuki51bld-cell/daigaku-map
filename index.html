@@ -51,6 +51,17 @@
         <div id="f-method" class="chips"></div>
       </div>
 
+      <div class="fgroup two">
+        <div>
+          <div class="fhead"><span>偏差値（河合塾ボーダー）</span></div>
+          <div class="sel-row"><select id="f-hsmin" aria-label="偏差値の下限"></select><span>～</span><select id="f-hsmax" aria-label="偏差値の上限"></select></div>
+        </div>
+        <div>
+          <div class="fhead"><span>学費（初年度納入金）</span></div>
+          <div class="sel-row"><select id="f-fee" aria-label="初年度納入金の上限"></select></div>
+        </div>
+      </div>
+
       <div class="fgroup">
         <div class="fhead"><span>都留高校からの所要時間</span><span id="time-label" class="time-label"></span></div>
         <input id="f-time" type="range" min="30" max="300" step="15" value="300">
@@ -67,6 +78,9 @@
             <option value="dist">直線距離が近い順</option>
             <option value="name">大学名順</option>
             <option value="pref">都県順</option>
+            <option value="hsdesc">偏差値が高い順</option>
+            <option value="hsasc">偏差値が低い順</option>
+            <option value="fee">学費（初年度）が安い順</option>
           </select>
         </label>
       </div>
@@ -93,7 +107,7 @@
 </div>
 
 <script src="lib/leaflet/leaflet.js"></script>
-<script src="data/univ_data.js"></script>
+<script src="data/univ_index.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

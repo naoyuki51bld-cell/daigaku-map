@@ -3,6 +3,10 @@ cache_f='geo_cache.json'
 cache=json.load(open(cache_f)) if os.path.exists(cache_f) else {}
 def geo(addr):
     a=unicodedata.normalize('NFKC',addr).replace('番地','').replace('－','-')
+    import re
+    a=re.sub(r'\s*※.*$','',a)
+    a=re.split(r'[／、,]',a)[0]
+    a=re.sub(r'^\s*[\(（][^\)）]*[\)）]\s*','',a).strip()
     if a in cache: return cache[a]
     r=subprocess.run(['curl','-s','https://msearch.gsi.go.jp/address-search/AddressSearch?q='+urllib.parse.quote(a)],capture_output=True,text=True)
     try: j=json.loads(r.stdout)
@@ -11,6 +15,8 @@ def geo(addr):
     if j:
         lng,lat=j[0]['geometry']['coordinates']; res=dict(lat=lat,lng=lng,matched=j[0]['properties']['title'])
     cache[a]=res; time.sleep(0.3)
+    if res is None and '丁目' in a:
+        return geo(a.replace('丁目',''))
     return res
 if __name__=='__main__':
     import sys

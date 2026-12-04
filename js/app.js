@@ -1,5 +1,6 @@
 /* 志望校マップ — app.js
- * データ: window.UNIV_DATA（data/univ_data.js、tools/build.py で生成）
+ * データ: window.UNIV_DATA（data/univ_index.js）と、大学ごとの詳細 data/u/{code}.js（開いたときに読み込む）
+ *       どちらも tools/build.py で生成
  */
 (function () {
   'use strict';
@@ -24,28 +25,55 @@
     { max: 9999, color: '#a6361c', label: '4時間超' },
   ];
   const tcolor = (m) => (TBANDS.find((b) => m <= b.max) || TBANDS[4]).color;
-  const METHOD_KEYS = ['前期', '中期', '後期', '学校推薦型', '総合型'];
+  const METHOD_KEYS = ['前期', '中期', '後期', '私立一般', '共テ利用', '学校推薦型', '総合型'];
+  const METHOD_LABEL = { '前期': '前期（国公立）', '中期': '中期（国公立）', '後期': '後期（国公立）', '私立一般': '一般（私立）', '共テ利用': '共テ利用（私立）' };
+  const HS_OPTS = [35, 37.5, 40, 42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 72.5];
+  const FEE_OPTS = [80, 100, 120, 130, 140, 150, 160, 180, 200, 250];
+  const man = (y) => (y == null ? '—' : (Math.round(y / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + '万円');
+  const hsText = (r) => {
+    if (!r) return '';
+    const a = r.min, b = r.max;
+    const n = a == null ? '' : a === b ? a.toFixed(1) : `${a.toFixed(1)}～${b.toFixed(1)}`;
+    return r.bf ? (n ? `${n}・BF` : 'BF') : n;
+  };
+  const loose = (x) => { let t = String(x || '').replace(/\s/g, ''), p; do { p = t; t = t.replace(/(学科|課程|専攻|コース|学系|科|学)$/, ''); } while (p !== t); return t; };
 
   // ------------------------------------------------------------ state
   const st = {
     q: '', fields: new Set(), prefs: new Set(D.prefs), types: new Set(['国立', '公立', '私立']),
     methods: new Set(), maxTime: 300, sort: 'time', selected: null, onlyField: true,
+    hsMin: null, hsMax: null, feeMax: null,
   };
+  const DET = (window.UNIV_DETAIL = window.UNIV_DETAIL || {});
+  const loading = {};
+  function loadDetail(u) {
+    if (u._loaded) return Promise.resolve(u);
+    if (!loading[u.code]) {
+      loading[u.code] = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = `data/u/${u.code}.js`;
+        sc.onload = () => {
+          const d = DET[u.code];
+          if (!d) { reject(new Error('no data')); return; }
+          Object.assign(u, { general: d.general, generalResults: d.generalResults, recommend: d.recommend, recResults: d.recResults });
+          for (const f of u.faculties) { f.desc = d.desc[f.key] || ''; f.hsm = d.hsm[f.key] || []; }
+          u._loaded = true;
+          resolve(u);
+        };
+        sc.onerror = () => { delete loading[u.code]; reject(new Error('load failed')); };
+        document.head.appendChild(sc);
+      });
+    }
+    return loading[u.code];
+  }
 
   // per university helpers
   for (const u of D.univs) {
-    u._methods = new Set();
-    for (const g of u.general) {
-      if (/前期/.test(g.method)) u._methods.add('前期');
-      if (/中期/.test(g.method)) u._methods.add('中期');
-      if (/後期/.test(g.method)) u._methods.add('後期');
-    }
-    for (const r of u.recommend) u._methods.add(r.kind === '総合型選抜' ? '総合型' : '学校推薦型');
+    u._methods = new Set(u.mcat);
     u._facByKey = {};
     for (const f of u.faculties) u._facByKey[f.key] = f;
     u._facFull = {};
-    for (const g of [...u.general, ...u.recommend]) if (g.key && !u._facFull[g.key]) u._facFull[g.key] = g.fac.replace(/（昼間）学部$/, '学部（昼間）').replace(/（夜間主）学部$/, '学部（夜間主）');
-    for (const f of u.faculties) f.full = u._facFull[f.key] || (/(学部|学域|学環|学群|学院|）)$/.test(f.name) ? f.name : f.name.replace(/\s*(新|改|名)$/, '') + '学部');
+    for (const f of u.faculties) u._facFull[f.key] = f.full;
     u._text = [u.name, ...u.faculties.map((f) => f.name + ' ' + f.departments.map((d) => d.name).join(' '))].join(' ');
     for (const c of u.campuses) c._u = u;
   }
@@ -55,6 +83,21 @@
     if (!st.fields.size) return true;
     return f.fields.some((x) => st.fields.has(x));
   }
+  const hsActive = () => st.hsMin != null || st.hsMax != null;
+  function facMatchesHs(f) {
+    if (!hsActive()) return true;
+    const r = f.hsRange;
+    if (!r) return false;
+    // BF（ボーダー・フリー）は 35.0 未満として扱う
+    const lo = r.bf ? 30 : r.min, hi = r.max != null ? r.max : 30;
+    return (st.hsMin == null || hi >= st.hsMin) && (st.hsMax == null || lo <= st.hsMax);
+  }
+  function facMatchesFee(f) {
+    if (st.feeMax == null) return true;
+    return !!f.feeRange && f.feeRange[0] <= st.feeMax * 10000;
+  }
+  const facOk = (f) => facMatchesField(f) && facMatchesHs(f) && facMatchesFee(f);
+  const facFilterOn = () => st.fields.size || hsActive() || st.feeMax != null;
   function depMatchesField(fields) {
     if (!st.fields.size) return true;
     return (fields || []).some((x) => st.fields.has(x));
@@ -75,18 +118,19 @@
       const th = textHit(u);
       if (!th.ok) continue;
       for (const c of u.campuses) {
+        if (c.outside) continue;
         if (c.travelMin != null && c.travelMin > st.maxTime && st.maxTime < 300) continue;
         const facs = c.fac.map(([k, note]) => ({ f: u._facByKey[k], key: k, note })).filter((x) => x.f);
-        let hits = facs.filter((x) => facMatchesField(x.f) && (!th.facs || th.facs.has(x.key)));
-        if ((st.fields.size || th.facs) && !hits.length) continue;
-        out.push({ u, c, facs, hits: st.fields.size || th.facs ? hits.map((x) => x.key) : null });
+        const hits = facs.filter((x) => facOk(x.f) && (!th.facs || th.facs.has(x.key)));
+        if ((facFilterOn() || th.facs) && !hits.length) continue;
+        out.push({ u, c, facs, hits: facFilterOn() || th.facs ? hits.map((x) => x.key) : null });
       }
     }
     return out;
   }
 
   // ------------------------------------------------------------ map
-  const map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([35.45, 138.6], 8);
+  const map = L.map('map', { zoomControl: true, preferCanvas: true }).setView([35.45, 138.6], 8);
   L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
     maxZoom: 18, minZoom: 5,
     attribution: '地図: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 淡色地図</a>',
@@ -107,13 +151,16 @@
 
   function popupHtml(v) {
     const { u, c, facs, hits } = v;
-    const tags = facs.map((x) => `<span class="${hits && hits.includes(x.key) ? 'hit' : ''}">${esc(x.f.full)}${x.note ? '<small>' + esc(x.note) + '</small>' : ''}</span>`).join('');
+    const tags = facs.map((x) => {
+      const hs = hsText(x.f.hsRange);
+      return `<span class="${hits && hits.includes(x.key) ? 'hit' : ''}">${esc(x.f.full)}${x.note ? '<small>' + esc(x.note) + '</small>' : ''}${hs ? `<small class="hs">偏差値 ${esc(hs)}</small>` : ''}</span>`;
+    }).join('');
     return `<div class="pop">
       <div class="pc"><span class="badge ${TYPE_CLS[u.type]}">${esc(u.type)}</span> ${esc(u.pref)}</div>
       <h3>${esc(u.name)}</h3>
       <div class="pc">${esc(c.name)}｜${esc(c.address)}</div>
       <div class="pf">${tags || '<span>（学部の対応はKei-Netに記載なし）</span>'}</div>
-      <div class="pt"><span class="dot" style="background:${tcolor(c.travelMin)}"></span>都留高校から <b>${fmtMin(c.travelMin)}</b>（目安）・直線 ${c.distKm}km</div>
+      <div class="pt"><span class="dot" style="background:${tcolor(c.travelMin)}"></span>都留高校から <b>${fmtMin(c.travelMin)}</b>（${c.est ? '推定' : '目安'}）・直線 ${c.distKm}km</div>
       <button type="button" data-open="${u.code}" data-camp="${c.id}">詳しく見る</button>
     </div>`;
   }
@@ -143,8 +190,8 @@
     '<div class="row"><span class="dot" style="background:#d7263d"></span>都留高校　<span style="color:#8b93a3">破線＝直線距離</span></div>';
 
   // ------------------------------------------------------------ sidebar filters
-  function chip(label, on, n) {
-    return `<button type="button" class="chip ${on ? 'on' : ''}" data-v="${esc(label)}">${esc(label)}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
+  function chip(label, on, n, text) {
+    return `<button type="button" class="chip ${on ? 'on' : ''}" data-v="${esc(label)}">${esc(text || label)}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
   }
   function fieldCounts() {
     const cnt = {};
@@ -161,7 +208,7 @@
     $('#f-pref').innerHTML = D.prefs.map((p) => chip(p, st.prefs.has(p))).join('');
     const types = ['国立', '公立', '私立'].filter((t) => D.univs.some((u) => u.type === t));
     $('#f-type').innerHTML = types.map((t) => chip(t, st.types.has(t))).join('');
-    $('#f-method').innerHTML = METHOD_KEYS.map((m) => chip(m, st.methods.has(m))).join('');
+    $('#f-method').innerHTML = METHOD_KEYS.map((m) => chip(m, st.methods.has(m), null, METHOD_LABEL[m])).join('');
     $('#time-label').textContent = st.maxTime >= 300 ? '制限なし' : `${fmtMin(st.maxTime)}以内`;
   }
   function toggle(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
@@ -172,6 +219,13 @@
   document.querySelector('[data-clear="field"]').addEventListener('click', () => { st.fields.clear(); update(); });
   $('#f-time').addEventListener('input', (e) => { st.maxTime = +e.target.value; update(); });
   $('#sort').addEventListener('change', (e) => { st.sort = e.target.value; update(); });
+  const opt = (v, l, sel) => `<option value="${v}" ${sel ? 'selected' : ''}>${l}</option>`;
+  $('#f-hsmin').innerHTML = opt('', '下限なし', true) + HS_OPTS.map((v) => opt(v, v.toFixed(1) + '以上')).join('');
+  $('#f-hsmax').innerHTML = opt('', '上限なし', true) + HS_OPTS.map((v) => opt(v, v.toFixed(1) + '以下')).join('');
+  $('#f-fee').innerHTML = opt('', '制限なし', true) + FEE_OPTS.map((v) => opt(v, v + '万円以下')).join('');
+  $('#f-hsmin').addEventListener('change', (e) => { st.hsMin = e.target.value ? +e.target.value : null; update(); });
+  $('#f-hsmax').addEventListener('change', (e) => { st.hsMax = e.target.value ? +e.target.value : null; update(); });
+  $('#f-fee').addEventListener('change', (e) => { st.feeMax = e.target.value ? +e.target.value : null; update(); });
   let qt;
   $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); update(); }, 150); });
 
@@ -185,9 +239,22 @@
     let groups = [...byU.values()];
     const minT = (g) => Math.min(...g.rows.map((r) => r.c.travelMin ?? 9999));
     const minD = (g) => Math.min(...g.rows.map((r) => r.c.distKm ?? 9999));
+    const gfacs = (g) => { const ks = new Set(); for (const r of g.rows) for (const x of r.facs) if (!r.hits || r.hits.includes(x.key)) ks.add(x.key); return [...ks].map((k) => g.u._facByKey[k]).filter(Boolean); };
+    for (const g of groups) {
+      const fs = gfacs(g);
+      const his = fs.map((f) => f.hsRange).filter(Boolean);
+      const nums = his.flatMap((r) => [r.min, r.max]).filter((v) => v != null);
+      g.hs = his.length ? { min: nums.length ? Math.min(...nums) : null, max: nums.length ? Math.max(...nums) : null, bf: his.some((r) => r.bf) } : null;
+      const fees = fs.map((f) => f.feeRange).filter(Boolean);
+      g.fee = fees.length ? [Math.min(...fees.map((r) => r[0])), Math.max(...fees.map((r) => r[1]))] : null;
+    }
+    const hsKey = (g) => (g.hs ? (g.hs.max != null ? g.hs.max : 30) : -1);
     if (st.sort === 'time') groups.sort((a, b) => minT(a) - minT(b));
     else if (st.sort === 'dist') groups.sort((a, b) => minD(a) - minD(b));
     else if (st.sort === 'name') groups.sort((a, b) => a.u.name.localeCompare(b.u.name, 'ja'));
+    else if (st.sort === 'hsdesc') groups.sort((a, b) => hsKey(b) - hsKey(a) || minT(a) - minT(b));
+    else if (st.sort === 'hsasc') groups.sort((a, b) => (hsKey(a) < 0 ? 999 : hsKey(a)) - (hsKey(b) < 0 ? 999 : hsKey(b)) || minT(a) - minT(b));
+    else if (st.sort === 'fee') groups.sort((a, b) => (a.fee ? a.fee[0] : 9e9) - (b.fee ? b.fee[0] : 9e9) || minT(a) - minT(b));
     else groups.sort((a, b) => D.prefs.indexOf(a.u.pref) - D.prefs.indexOf(b.u.pref) || minT(a) - minT(b));
     for (const g of groups) g.rows.sort((a, b) => (a.c.travelMin ?? 9999) - (b.c.travelMin ?? 9999));
 
@@ -204,6 +271,7 @@
       }).join('');
       return `<li class="uitem ${st.selected === u.code ? 'active' : ''}" data-code="${u.code}">
         <div class="top"><span class="badge ${TYPE_CLS[u.type]}">${esc(u.type)}</span><span class="badge pref">${esc(u.pref)}</span><span class="uname">${esc(u.name)}</span></div>
+        <div class="umeta">${g.hs ? `<span>偏差値 <b>${esc(hsText(g.hs))}</b></span>` : '<span class="note">偏差値 —</span>'}${g.fee ? `<span>初年度 <b>${man(g.fee[0])}</b>${g.fee[1] !== g.fee[0] ? '～' : ''}</span>` : ''}</div>
         ${rows}</li>`;
     }).join('');
   }
@@ -256,10 +324,13 @@
     const u = D.univs.find((x) => x.code === code);
     if (!u) return;
     renderDetail();
+    if (!u._loaded) loadDetail(u).then(() => { if (st.selected === code) renderDetail(); }).catch(() => {
+      if (st.selected === code) $('.dbody').innerHTML = `<div class="warn">詳細データ（data/u/${esc(code)}.js）を読み込めませんでした。ファイル一式がそろっているか確認してください。</div>`;
+    });
     $('#detail').classList.add('open');
     $('#detail').setAttribute('aria-hidden', 'false');
     document.querySelectorAll('.uitem').forEach((el) => el.classList.toggle('active', el.dataset.code === code));
-    const camps = u.campuses.filter((c) => c.lat != null);
+    const camps = u.campuses.filter((c) => c.lat != null && !c.outside);
     if (fly && camps.length) {
       const target = campId ? camps.find((c) => c.id === campId) : null;
       // 詳細パネルが右側を覆うので、左にずらして表示する
@@ -302,10 +373,10 @@
           </div>
           <button class="close-btn" type="button" id="dclose" title="閉じる（Esc）">×</button>
         </div>
-        <p class="blurb">${esc(u.blurb)}</p>
+        <p class="blurb">${esc(u.blurb)}${u.blurbAuto ? '<span class="note">（Kei-Netの沿革・学部一覧から自動作成）</span>' : ''}</p>
         <div class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>
       </div>
-      <div class="dbody">${tab === 'overview' ? overviewHtml(u) : tab === 'general' ? generalHtml(u) : tab === 'rec' ? recHtml(u) : srcHtml(u)}</div>`;
+      <div class="dbody">${!u._loaded && tab !== 'src' ? '<p class="note" style="padding:20px">読み込み中…</p>' : tab === 'overview' ? overviewHtml(u) : tab === 'general' ? generalHtml(u) : tab === 'rec' ? recHtml(u) : srcHtml(u)}</div>`;
     $('#dclose').addEventListener('click', closeDetail);
     $('#detail-inner').querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; renderDetail(); }));
     const of = $('#onlyfield');
@@ -325,8 +396,12 @@
   const facLabel = (name) => esc(String(name).replace(/\s*(新|改|名)$/, (m) => ({ '新': '（新設）', '改': '（改組）', '名': '（名称変更）' }[m.trim()])));
 
   function filterToggle() {
-    if (!st.fields.size) return '';
-    return `<label class="toggle"><input type="checkbox" id="onlyfield" ${st.onlyField ? 'checked' : ''}> 選択中の分野（${esc([...st.fields].join('・'))}）だけ表示</label>`;
+    if (!facFilterOn()) return '';
+    const conds = [];
+    if (st.fields.size) conds.push([...st.fields].join('・'));
+    if (hsActive()) conds.push(`偏差値${st.hsMin != null ? st.hsMin.toFixed(1) : ''}～${st.hsMax != null ? st.hsMax.toFixed(1) : ''}`);
+    if (st.feeMax != null) conds.push(`初年度${st.feeMax}万円以下`);
+    return `<label class="toggle"><input type="checkbox" id="onlyfield" ${st.onlyField ? 'checked' : ''}> 絞り込み条件（${esc(conds.join('／'))}）に合う学部だけ表示</label>`;
   }
 
   // ---------- overview
@@ -337,18 +412,32 @@
         return (f ? facLabel(f.full) : esc(k)) + (note ? `<small class="note">${esc(note)}</small>` : '');
       }).join('、');
       return `<div class="card">
-        <h4><span>${esc(c.name)}</span><button class="link" type="button" data-flyto="${c.id}">地図で見る</button></h4>
-        <div><span class="bigtime" style="color:${tcolor(c.travelMin)}">${fmtMin(c.travelMin)}</span> <span class="note">都留高校からの目安｜直線距離 ${c.distKm}km</span></div>
-        <div class="route">${esc(c.route)}</div>
+        <h4><span>${esc(c.name)}</span>${c.outside ? '' : `<button class="link" type="button" data-flyto="${c.id}">地図で見る</button>`}</h4>
+        ${c.outside ? `<div class="note"><b>対象の6都県の外にあるキャンパス</b>のため、地図と所要時間には含めていません。</div>` : `<div><span class="bigtime" style="color:${tcolor(c.travelMin)}">${fmtMin(c.travelMin)}</span> <span class="note">都留高校からの${c.est ? '<b>推定</b>' : '目安'}｜直線距離 ${c.distKm}km</span></div>
+        <div class="route">${esc(c.route)}${c.est ? '<div class="note">※ 最寄りの主要駅までの時間と、駅からの距離をもとに計算した推定値です。駅からはバス・徒歩などになります。</div>' : ''}</div>`}
         <dl class="kv"><dt>学部</dt><dd>${fac || '—'}</dd><dt>所在地</dt><dd>${esc(c.address)}</dd><dt>アクセス</dt><dd>${c.access.map(esc).join('<br>')}</dd></dl>
       </div>`;
     }).join('');
-    const facRows = u.faculties.filter((f) => !st.fields.size || !st.onlyField || facMatchesField(f)).map((f) => {
+    const facRows = u.faculties.filter((f) => !facFilterOn() || !st.onlyField || facOk(f)).map((f) => {
       const camp = f.campuses.map((id) => u.campuses.find((c) => c.id === id)).filter(Boolean).map((c) => esc(c.name)).join('・');
-      const deps = f.departments.map((d) => `<tr class="${st.fields.size && depMatchesField(d.fields) ? 'hit' : ''}"><td>${esc(d.name)}</td><td class="num">${d.capacity != null ? d.capacity + '人' : '—'}</td><td>${fieldTags(d.fields)}</td></tr>`).join('');
+      const used = new Set();
+      const hsOf = (name) => {
+        const i = f.hs.findIndex((r, j) => !used.has(j) && loose(r.dep) && (loose(r.dep) === loose(name) || loose(name).endsWith(loose(r.dep).replace(/^.*－/, ''))));
+        if (i < 0) return '';
+        used.add(i);
+        return f.hs[i].hs;
+      };
+      const deps = f.departments.map((d) => { const h = hsOf(d.name); return `<tr class="${st.fields.size && depMatchesField(d.fields) ? 'hit' : ''}"><td>${esc(d.name)}</td><td class="num">${d.capacity != null ? d.capacity + '人' : '—'}</td><td class="num">${h ? `<b>${esc(h)}</b>` : '<span class="note">—</span>'}</td><td>${fieldTags(d.fields)}</td></tr>`; }).join('');
+      const rest = f.hs.filter((r, j) => !used.has(j));
+      const restHtml = rest.length ? `<div class="hs-rest"><span class="note">河合塾の区分ごとのボーダー偏差値：</span>${rest.map((r) => `<span class="hs-chip">${esc(r.dep || '学部全体')} <b>${esc(r.hs || '—')}</b></span>`).join('')}</div>` : '';
+      const hsr = hsText(f.hsRange);
+      const head = `<div class="fac-sum">${hsr ? `<span>偏差値 <b>${esc(hsr)}</b></span>` : '<span class="note">偏差値 掲載なし</span>'}${f.rateRange ? `<span>共テ得点率 <b>${f.rateRange[0] === f.rateRange[1] ? f.rateRange[0] : f.rateRange[0] + '～' + f.rateRange[1]}%</b></span>` : ''}${f.feeRange ? `<span>初年度納入金 <b>${man(f.feeRange[0])}${f.feeRange[1] !== f.feeRange[0] ? '～' + man(f.feeRange[1]) : ''}</b></span>` : '<span class="note">学費 掲載なし</span>'}</div>`;
+      const fees = f.fees.length ? `<details class="fees"><summary class="note">▶ 学費の内訳（${esc(u.feeYear)}・Kei-Net）</summary><table class="t"><tr><th>区分</th><th>内訳</th><th class="num">初年度合計</th></tr>${f.fees.map((x) => `<tr><td>${esc(x.label || '学部共通')}</td><td>${Object.entries(x.raw).filter(([k]) => !/^上記合計額/.test(k)).map(([k, v]) => `${esc(k)} ${esc(v)}`).join('<br>')}${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</td><td class="num">${x.totals.length ? x.totals.map((t) => `${t[0] ? esc(t[0]) + '：' : ''}<b>${num(t[1])}円</b>`).join('<br>') : x.total ? `<b>${num(x.total)}円</b>` : '—'}</td></tr>`).join('')}</table></details>` : '';
       return `<div class="fac-block" id="ov-${esc(f.key)}">
         <h4>${facLabel(f.full)} <span class="note">${camp ? '｜' + camp : ''}</span></h4>
-        <table class="t"><tr><th>学科・専攻・コース</th><th class="num">入学定員</th><th>分野</th></tr>${deps}</table>
+        ${head}
+        <table class="t"><tr><th>学科・専攻・コース</th><th class="num">入学定員</th><th class="num">偏差値</th><th>分野</th></tr>${deps}</table>
+        ${restHtml}${fees}
         ${f.desc ? `<details style="margin-top:6px"><summary class="note">学部の特色（河合塾「栄冠めざして」より）</summary><p style="white-space:pre-wrap;line-height:1.7;font-size:13px">${esc(f.desc)}</p></details>` : ''}
       </div>`;
     }).join('');
@@ -356,8 +445,9 @@
       <div class="sec"><h3>キャンパスと都留高校からの行き方</h3>
         <p class="note">所要時間は都留高校→大月駅（徒歩約10分）と乗換・待ち時間を含めたおおよその目安です。実際の時刻表アプリで確認してください。</p>
         <div class="cards">${camps}</div></div>
-      <div class="sec"><h3>学部・学科（入学定員）</h3>
-        <div class="toolbar">${filterToggle()}<span class="note">出典：Kei-Net「学部・学科」</span></div>
+      <div class="sec"><h3>学部・学科（入学定員・偏差値・学費）</h3>
+        <div class="toolbar">${filterToggle()}<span class="note">出典：Kei-Net「学部・学科」「偏差値（ボーダーライン）」「学費」</span></div>
+        <p class="note">偏差値は河合塾が予想する<b>ボーダー偏差値</b>（${esc(u.borderYear || '')}・合格可能性50％のライン、一般選抜の個別試験）です。「BF」はボーダー・フリー（不合格者が少なくボーダーを設定できない）。共テ得点率は共通テストのボーダー得点率です。学費は<b>初年度納入金</b>（${esc(u.feeYear || '')}）で、2年目以降は入学金がなくなります。</p>
         ${facRows || '<p class="note">選択中の分野に当てはまる学部はありません。</p>'}</div>`;
   }
 
@@ -391,13 +481,15 @@
       const f = u._facByKey[k];
       let list = facs.get(k) || [];
       if (st.fields.size && st.onlyField) list = list.filter((g) => depMatchesField(g.fields) || (f && facMatchesField(f) && !g.dep));
+      if (facFilterOn() && st.onlyField && f && !(facMatchesHs(f) && facMatchesFee(f))) list = [];
       const res = resBy.get(k) || [];
-      if (st.fields.size && st.onlyField && !list.length && !(f && facMatchesField(f))) continue;
+      if (facFilterOn() && st.onlyField && !list.length && !(f && facOk(f))) continue;
       const name = u._facFull[k] || (f ? f.full : (res[0] && res[0].fac) || k);
       nav.push(`<button type="button" class="chip" data-jump="g-${esc(k)}">${facLabel(name)}</button>`);
       const exams = list.map((g) => {
         const r = g.res;
-        const ratio = r ? `<div class="ratio">${u.resultYear}年度 実質倍率 <b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b><br>志願${num(r.app)}・受験${num(r.exam)}・合格${num(r.pass_)}</div>` : '<div class="ratio note">実質倍率：下の結果表を参照</div>';
+        const bd = g.border && (g.border.hs || g.border.rate) ? `<div class="bd">ボーダー ${g.border.hs ? `偏差値 <b>${esc(g.border.hs)}</b>` : ''}${g.border.hs && g.border.rate ? '・' : ''}${g.border.rate ? `共テ <b>${esc(g.border.rate)}</b>` : ''}</div>` : '';
+        const ratio = r ? `<div class="ratio">${u.resultYear}年度 実質倍率 <b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b>${r.agg ? `<br><span class="note">（${r.agg === '共テ' ? '共テ利用' : '一般'}方式全体の値）</span>` : ''}<br>志願${num(r.app)}・受験${num(r.exam)}・合格${num(r.pass_)}${bd}</div>` : `<div class="ratio note">実質倍率：下の結果表を参照${bd}</div>`;
         return `<details class="exam"><summary>
             <div class="ttl"><span class="m ${esc(g.method.replace(/[^前中後期]/g, ''))}">${esc(g.method)}</span>${esc(g.dep || '（学部一括）')}　<span class="note">募集人員 ${esc(g.cap || '—')}</span><div>${fieldTags(g.fields)}</div></div>${ratio}</summary>
           <div class="body"><div class="two-col">${g.tests.map(scoreHtml).join('')}</div>
@@ -407,13 +499,14 @@
         ${res.map((r) => `<tr><td>${esc(r.dep)}${r.method ? '／' + esc(r.method) : ''}</td><td class="num">${num(r.app)}</td><td class="num">${num(r.exam)}</td><td class="num">${num(r.pass_)}${r.extra ? `<small class="note">${esc(r.extra)}</small>` : ''}</td><td class="num"><b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b></td></tr>`).join('')}</table>` : '<p class="note">入試結果の掲載なし</p>';
       blocks.push(`<div class="fac-block" id="g-${esc(k)}"><h4>${facLabel(name)}</h4>
         ${exams || '<p class="note">' + u.subjectYear + 'の一般選抜の科目情報なし</p>'}
-        <details ${list.length ? '' : 'open'}><summary class="note" style="cursor:pointer">▶ ${u.resultYear}年度 一般選抜の入試結果（全件）</summary>${rtab}</details></div>`);
+        <details ${list.length ? '' : 'open'}><summary class="note" style="cursor:pointer">▶ ${u.resultYear}年度 一般選抜の入試結果（全件）</summary>${rtab}</details>
+        ${f && f.hsm && f.hsm.length ? `<details><summary class="note" style="cursor:pointer">▶ 河合塾ボーダー（方式別・${esc(u.borderYear)}）</summary><table class="t" style="margin-top:6px"><tr><th>学科等</th><th>方式・日程</th><th class="num">共テ得点率</th><th class="num">偏差値</th></tr>${f.hsm.map((x) => `<tr><td>${esc(x.dep)}</td><td>${esc(x.method)}</td><td class="num">${esc(x.rate || '—')}</td><td class="num">${esc(x.hs || '—')}</td></tr>`).join('')}</table></details>` : ''}</div>`);
     }
     const total = u.generalResults.filter((r) => /^【/.test(r.fac));
     return `
       <div class="warn">科目は <b>${esc(u.subjectYear)}</b>（Kei-Net掲載の予定）、倍率は <b>${u.resultYear}年度入試</b>の実績で、<b>実質倍率＝受験者÷合格者</b>（受験者不明のときは志願者÷合格者）です。大学公式の発表には「志願倍率＝志願者÷募集人員」が載っていることが多く、数字が大きく違うことがあります。必ず大学の<b>学生募集要項</b>で最終確認してください。</div>
       <div class="toolbar" style="margin-top:10px">${filterToggle()}<span class="note">各行をクリックすると共通テスト・個別試験の科目と配点が開きます。</span></div>
-      <div class="legend-marks">●必須　○教科内で選択　◇他の教科と選択　（「●1」など数字付きは2つで1科目扱い）　ボーダーは河合塾の予想です。</div>
+      <div class="legend-marks">●必須　○教科内で選択　◇他の教科と選択　（「●1」など数字付きは2つで1科目扱い）　ボーダーは河合塾の予想（${esc(u.borderYear || '')}）です。</div>
       <div class="facnav">${nav.join('')}</div>
       ${blocks.join('') || '<p class="note">表示できる一般選抜の情報がありません。</p>'}
       ${total.length ? `<div class="sec"><h3>大学全体（${u.resultYear}年度）</h3><table class="t"><tr><th>区分</th><th class="num">志願者</th><th class="num">受験者</th><th class="num">合格者</th><th class="num">実質倍率</th></tr>${total.map((r) => `<tr><td>${esc(r.dep)}</td><td class="num">${num(r.app)}</td><td class="num">${num(r.exam)}</td><td class="num">${num(r.pass_)}</td><td class="num"><b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b></td></tr>`).join('')}</table></div>` : ''}`;
@@ -470,11 +563,12 @@
       <div class="sec"><h3>河合塾 Kei-Net（このアプリのデータの取得元）</h3><ul class="src-list">
         ${li('学部・学科', k.dept)}${li('キャンパス所在地', k.campus)}${li('入試科目（一般）', k.subject)}${li('入試結果（一般）', k.result)}
         ${li('学校推薦型選抜', k.rec)}${li('総合型選抜', k.ao)}${li('入試結果（推薦・総合）', k.recResult)}
+        ${li('偏差値（ボーダーライン）', k.border, '偏差値・共テ得点率の根拠')}${li('学費', k.expense, '初年度納入金の根拠')}
       </ul>
       <p class="note">Kei-Netは河合塾が大学の発表をもとにまとめたものです。本アプリの数値は ${esc(D.checked)} に取得しました。</p></div>
       <div class="sec"><h3>その他</h3><ul class="src-list">
         ${li('キャンパスの座標', 'https://msearch.gsi.go.jp/address-search/AddressSearch', '国土地理院 住所検索APIで住所から変換')}
-        <li><span class="lbl">所要時間・経路</span><span class="note">一般的な経路から作った目安です（${esc(D.checked)}時点）。実際の乗換案内で確認してください。</span></li>
+        <li><span class="lbl">所要時間・経路</span><span class="note">一般的な経路から作った目安です（${esc(D.checked)}時点）。「推定」と書かれたものは、主要駅までの時間と駅からの距離から計算した値です。実際の乗換案内で確認してください。</span></li>
       </ul></div>`;
   }
 
@@ -484,22 +578,25 @@
 
   // ------------------------------------------------------------ about
   $('#about-body').innerHTML = `
-    <p>山梨県立都留高等学校（${esc(O.address)}）を起点に、山梨・長野・静岡・愛知・東京・埼玉・神奈川の大学を地図で比べるためのアプリです。<b>現在はテスト版で、国公立大学のみ</b>を収録しています。</p>
+    <p>山梨県立都留高等学校（${esc(O.address)}）を起点に、山梨・長野・静岡・東京・埼玉・神奈川の大学を地図で比べるためのアプリです。国公立・私立あわせて${D.univs.length}大学を収録しています。</p>
     <ul>
       <li><b>地図の色</b>：都留高校からの所要時間の目安です。破線の円は直線距離です。</li>
       <li><b>分野で絞り込み</b>：学科名から自動で分野を付けています。気になる分野を選ぶと、当てはまる学部があるキャンパスだけが表示されます。</li>
+      <li><b>偏差値・学費で絞り込み</b>：河合塾のボーダー偏差値の範囲や、初年度納入金の上限で学部を絞れます。一覧は偏差値順・学費順にも並べ替えられます。</li>
       <li><b>詳細</b>：マーカーか左の一覧をクリックすると、学部・学科、一般選抜の科目と配点、${'推薦・総合型の出願要件'}、前年度の倍率、根拠リンクが見られます。</li>
     </ul>
     <h3>データについて</h3>
     <ul>
-      <li>学部・入試科目・推薦／総合型の情報：河合塾 Kei-Net（大学の発表をもとにした情報）。科目は ${esc(D.univs[0].subjectYear)} の予定です。</li>
-      <li>倍率：前年度（${esc(D.univs[0].resultYear)}年度入試）の<b>実質倍率（受験者÷合格者）</b>です。大学の発表に多い「志願倍率（志願者÷募集人員）」とは別の数字です。</li>
-      <li>キャンパスの位置：国土地理院の住所検索で住所から求めました。所要時間は目安です。</li>
+      <li>学部・入試科目・推薦／総合型の情報：河合塾 Kei-Net（大学の発表をもとにした情報）。科目は ${esc(D.univs[0].subjectYear)} の予定です。私立大学の「特色」欄は、Kei-Netの沿革と学部一覧から自動で作った説明です。</li>
+      <li>倍率：前年度（${esc(D.univs[0].resultYear)}年度入試）の<b>実質倍率（受験者÷合格者）</b>です。私立大学は学科ごとに「一般方式全体」「共テ利用方式全体」でまとめて発表されていることが多く、その場合は方式全体の値を表示しています。大学の発表に多い「志願倍率（志願者÷募集人員）」とは別の数字です。</li>
+      <li>偏差値：河合塾のボーダー偏差値・共通テストボーダー得点率（${esc((D.univs.find((u) => u.borderYear) || {}).borderYear || '')}の予想）。合格可能性50％のラインで、模試の偏差値と比べるための目安です。</li>
+      <li>学費：Kei-Net掲載の初年度納入金（${esc((D.univs.find((u) => u.feeYear) || {}).feeYear || '')}）。教科書代・実習費などが別にかかることがあります。</li>
+      <li>キャンパスの位置：国土地理院の住所検索で住所から求めました。所要時間は目安で、「推定」は主要駅までの時間と駅からの距離から計算した値です。</li>
       <li>データ取得日：${esc(D.checked)}。入試は毎年変わります。<b>出願の前に、必ず大学の学生募集要項で確認してください。</b></li>
     </ul>`;
   $('#btn-about').addEventListener('click', () => { $('#about').hidden = false; });
   $('#about').addEventListener('click', (e) => { if (e.target.id === 'about' || e.target.hasAttribute('data-close')) $('#about').hidden = true; });
 
-  $('#stat').textContent = `収録：${D.univs.length}大学・${D.univs.reduce((a, u) => a + u.campuses.length, 0)}キャンパス｜データ取得 ${D.checked}`;
+  $('#stat').textContent = `収録：${D.univs.length}大学・${D.univs.reduce((a, u) => a + u.campuses.filter((c) => !c.outside).length, 0)}キャンパス｜データ取得 ${D.checked}`;
   update();
 })();

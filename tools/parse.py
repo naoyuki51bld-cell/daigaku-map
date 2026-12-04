@@ -393,6 +393,66 @@ def parse_rec(code, page, kind):
     return out
 
 
+# ---------------------------------------------------------------- border / expense
+def parse_border(code):
+    m = soup(code, 'general_border_rate')
+    out = dict(method=[], dept=[], summary='', year='')
+    if m is None:
+        return out
+    p = m.find('p', class_='kn-txt')
+    if p:
+        out['summary'] = T(p)
+    lab = m.find(string=re.compile(r'※\d{4}年度入試'))
+    if lab:
+        out['year'] = lab.strip().lstrip('※')
+    for cid, key in (('content1', 'method'), ('content2', 'dept')):
+        c = m.find(id=cid)
+        if not c:
+            continue
+        for dt in c.select('dl.kn-accordion > dt.trigger'):
+            fac = T(dt.find('p', class_='kn-txt'))
+            sup = [T(x) for x in dt.select('p.accordion-supplement')]
+            dd = dt.find_next_sibling('dd')
+            rows = []
+            if dd:
+                hdr = [T(th) for th in dd.select('thead th')]
+                for tr in dd.select('tbody tr'):
+                    cells = [T(td) for td in tr.find_all('td')]
+                    if cells:
+                        rows.append(dict(zip(hdr, cells)))
+            out[key].append(dict(fac=fac, sup=sup, rows=rows))
+    return out
+
+
+def parse_expense(code):
+    m = soup(code, 'outline_expense')
+    out = dict(year='', items=[])
+    if m is None:
+        return out
+    lab = m.find(string=re.compile(r'※\d{4}年度入学者用'))
+    if lab:
+        out['year'] = lab.strip().lstrip('※')
+    for dt in m.select('dl.kn-accordion > dt.trigger'):
+        dd = dt.find_next_sibling('dd')
+        if not dd or not dd.find('table'):
+            continue
+        kv = {}
+        note = ''
+        for tr in dd.find_all('tr'):
+            th, td = tr.find('th'), tr.find('td')
+            if th and td:
+                kv[T(th)] = T(td)
+            elif td and '備考' in T(td):
+                note = T(td).replace('【備考】', '').strip()
+        def yen(v):
+            v = (v or '').replace(',', '').replace('円', '').strip()
+            return int(v) if v.isdigit() else None
+        out['items'].append(dict(fac=T(dt), entry=yen(kv.get('入学金')), tuition=yen(kv.get('授業料（1年分）')),
+                                 facility=yen(kv.get('設備/実習/諸会費等')), total=yen(kv.get('上記合計額')),
+                                 raw=kv, note=note))
+    return out
+
+
 def parse_top(code):
     m = soup(code, 'top')
     return None
@@ -407,7 +467,8 @@ def run(u):
     d.update(campuses=camps, faculties=facs, facultyDesc=desc, subjectYear=year, general=gen,
              generalResults=parse_general_result(code), recResults=parse_rec_result(code),
              recommend=parse_rec(code, 'recommend_exam_rec', '学校推薦型選抜') +
-             parse_rec(code, 'recommend_exam_ao', '総合型選抜'))
+             parse_rec(code, 'recommend_exam_ao', '総合型選抜'),
+             border=parse_border(code), expense=parse_expense(code))
     json.dump(d, open(f'{OUT}/{code}.json', 'w'), ensure_ascii=False, indent=1)
     return d
 

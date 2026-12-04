@@ -207,3 +207,22 @@ table.subj td.p { white-space: nowrap; text-align: right; width: 1%; font-varian
 .fit-btn { background: #fff; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; padding: 4px 8px; font-size: 12px; color: var(--ink-2); }
 .fit-btn:hover { color: var(--accent); }
 .pop .pf span small { color: var(--ink-3); margin-left: 2px; }
+
+/* ---- 偏差値・学費 ---- */
+.sel-row { display: flex; align-items: center; gap: 4px; }
+.sel-row select { font: inherit; font-size: 12px; padding: 3px 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; max-width: 110px; }
+.uitem .umeta { display: flex; gap: 10px; font-size: 11.5px; color: var(--ink-2); margin: 3px 0 2px; }
+.uitem .umeta b { color: var(--ink); }
+.pop .pf span small.hs { color: #6b4fa0; margin-left: 4px; }
+.fac-sum { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: 13px; }
+.fac-sum span { background: #f4f1fa; border-radius: 6px; padding: 3px 8px; }
+.fac-sum span.note { background: none; padding: 3px 0; }
+.fac-sum b { font-size: 14px; }
+.hs-rest { margin-top: 6px; font-size: 12px; }
+.hs-chip { display: inline-block; background: var(--line-2); border-radius: 4px; padding: 1px 6px; margin: 2px 4px 2px 0; }
+details.fees { margin-top: 6px; }
+details.fees summary { cursor: pointer; }
+details.fees td { font-size: 12px; vertical-align: top; }
+.exam .ratio .bd { margin-top: 3px; color: #6b4fa0; }
+.exam .ratio .bd b { font-size: 13px; color: #6b4fa0; }
+details.fees summary, .fac-block > details > summary { list-style: none; } details.fees summary::-webkit-details-marker, .fac-block > details > summary::-webkit-details-marker { display: none; }

@@ -2,6 +2,8 @@
 import json, glob, re, math, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from norm import nf, nd
+from travel_model import est as est_travel
+from bs4 import BeautifulSoup
 
 S = '/tmp/claude-0/s/240045604526/scratchpad'
 APP = sys.argv[1] if len(sys.argv) > 1 else '/home/user/univ-map'
@@ -17,23 +19,23 @@ adm = json.load(open(f'{TOOLS}/adm.json'))
 resurl = json.load(open(f'{TOOLS}/resurl.json'))
 
 FIELDS = [
-    ('文学・人文', r'人文|文学|国文|英文|日本文化|歴史|哲学|言語文化|国語国文|文化情報|^文$'),
-    ('外国語・国際', r'外国語|国際|グローバル|英語|英米|ヨーロ|中国|ドイツ|フランス|スペイン|ポルトガル|ロシア|アジア|アメリカ|アフリカ|比較文化|日本語'),
-    ('法学・政治', r'^法|法律|(?<!療)法学|経法|政治|政策'),
-    ('経済・経営・商', r'経済|経営|^商|国際商|マネジメント|金融|流通|地域経営'),
-    ('社会学・心理・福祉', r'社会|福祉|観光|心理|共生|コミュニティ|ツーリズム|人間生活|人間発達'),
-    ('教育・保育', r'教育|教員|学校|保育|幼児|こども|子ども|子ども学|初等|義務|養護|教科|小学|中学|特別支援|人間形成'),
-    ('理学', r'^理$|理学$|理－|数学|数理|物理|化学|生物|地球|天文|生命理|生命科学|創造理学|^理Ａ|^理Ｂ'),
+    ('文学・人文', r'仏教|神道|^神$|禅|^宗$|宗教|哲|^史$|文化史|地理|文芸|表現文化|人間文化|総合文化|文化構想|児童文化|人文|文学|国文|英文|日本文化|歴史|哲学|言語文化|国語国文|文化情報|^文$'),
+    ('外国語・国際', r'異文化|韓国|外国語|国際|グローバル|英語|英米|ヨーロ|中国|ドイツ|フランス|スペイン|ポルトガル|ロシア|アジア|アメリカ|アフリカ|比較文化|日本語'),
+    ('法学・政治', r'現代法|^法|法律|(?<!療)法学|経法|政治|政策'),
+    ('経済・経営・商', r'ビジネス|アントレプレナー|経済|経営|^商|国際商|マネジメント|金融|流通|地域経営'),
+    ('社会学・心理・福祉', r'人間科学|人間関係|メディア|マスコミ|コミュニケーション|危機管理|ウェルビーイング|モチベーション|地域創生|地域創造|社会|福祉|観光|心理|共生|コミュニティ|ツーリズム|人間生活|人間発達'),
+    ('教育・保育', r'児童|教育|教員|学校|保育|幼児|こども|子ども|子ども学|初等|義務|養護|教科|小学|中学|特別支援|人間形成'),
+    ('理学', r'自然科学|^自然$|バイオ|生命医科|生命機能|^理$|理学$|理－|数学|数理|物理|化学|生物|地球|天文|生命理|生命科学|創造理学|^理Ａ|^理Ｂ'),
     ('工学', r'工学|工$|工－|機械|電気|電子|建築|土木|材料|マテリアル|ロボット|エネルギー|航空|繊維|メカトロ|都市基盤|システム工|^工|技術'),
-    ('情報・データサイエンス', r'情報|データ|コンピュータ|ＩＣＴ|知能|ＤＳ'),
-    ('農学・獣医・水産', r'農|獣医|生物生産|森林|海洋生物|食品生産|水産|食料|資源生物|生物資源|山岳|生産環境|応用生命|応用生物|ワイン'),
+    ('情報・データサイエンス', r'デジタル|情報|データ|コンピュータ|ＩＣＴ|知能|ＤＳ'),
+    ('農学・獣医・水産', r'植物|農|獣医|生物生産|森林|海洋生物|食品生産|水産|食料|資源生物|生物資源|山岳|生産環境|応用生命|応用生物|ワイン'),
     ('医学', r'^医$|^医（|^医学|^医Ａ|^医Ｂ|医\(|理科三類'),
-    ('歯学', r'^歯'),
+    ('歯学', r'生命歯|^歯'),
     ('薬学', r'薬'),
     ('看護', r'看護'),
-    ('医療技術・リハビリ', r'理学療法|作業療法|検査|放射線|リハ|口腔|健康総合'),
-    ('栄養・食・生活', r'栄養|食物|食品|食健康|生活|家政|家庭|地域食'),
-    ('芸術・デザイン', r'芸術|美術|音楽|デザイン|日本画|油画|彫刻|工芸|声楽|器楽|作曲|映像|舞踊|インダストリアルアート|楽理|指揮|邦楽|陶磁|先端芸術'),
+    ('医療技術・リハビリ', r'鍼灸|柔道整復|整復|言語聴覚|救急|歯科衛生|視能|臨床工|理学療法|作業療法|検査|放射線|リハ|口腔|健康総合'),
+    ('栄養・食・生活', r'食科学|フード|服飾|ファッション|ビューティ|栄養|食物|食品|食健康|生活|家政|家庭|地域食'),
+    ('芸術・デザイン', r'造形|写真|アニメ|映画|油絵|グラフィック|コンテンツ|クリエイティブ|メディア表現|芸術|美術|音楽|デザイン|日本画|油画|彫刻|工芸|声楽|器楽|作曲|映像|舞踊|インダストリアルアート|楽理|指揮|邦楽|陶磁|先端芸術'),
     ('体育・スポーツ', r'体育|スポーツ|野外教育|身体'),
     ('環境', r'環境'),
     ('海洋', r'海洋|海事'),
@@ -119,6 +121,57 @@ def kei(code, p=''):
     return f'https://search.keinet.ne.jp/{code}/{p}'.rstrip('/')
 
 
+def loose(s):
+    s = re.sub(r'\s', '', s or '')
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(r'(学科|課程|専攻|コース|学系|科|学)$', '', s)
+    return s
+
+
+def bmeth(m):
+    mm = re.match(r'^［共テ］(.+)$', m)
+    if mm:
+        return mm.group(1) if re.search(r'共テ|共通テ', mm.group(1)) else mm.group(1) + '－共テ'
+    return m
+
+
+def mcat_of(m):
+    return '共テ' if re.search(r'共テ|共通テ', m) else '一般'
+
+
+def clean_b(v):
+    v = (v or '').strip()
+    return '' if v in ('-', '－', '') else v
+
+
+def hs_range(vals):
+    nums = [float(v) for v in vals if re.fullmatch(r'\d+(\.\d+)?', v or '')]
+    bf = any(v == 'BF' for v in vals)
+    if not nums and not bf:
+        return None
+    return dict(min=min(nums) if nums else None, max=max(nums) if nums else None, bf=bf)
+
+
+def rate_range(vals):
+    nums = [int(v.rstrip('％%')) for v in vals if re.fullmatch(r'\d+[％%]', v or '')]
+    return [min(nums), max(nums)] if nums else None
+
+
+def history(code):
+    try:
+        s = BeautifulSoup(open(f'{S}/raw/k/{code}_top.html', encoding='utf-8').read(), 'lxml')
+    except Exception:
+        return ''
+    t = (s.find('main') or s.body).get_text('\n', strip=True).split('\n')
+    if '沿革' in t:
+        i = len(t) - 1 - t[::-1].index('沿革')
+        if i + 2 < len(t) and re.match(r'\d{4}年', t[i + 1]):
+            return t[i + 1][:4]
+    return ''
+
+
 def build_one(d):
     code = d['code']
     facs = []
@@ -154,19 +207,33 @@ def build_one(d):
                     for f in facs:
                         facnotes.append((f['key'], note))
                     continue
+                if re.fullmatch(r'[０-９\d・～〜、]+年(次|生)?(以降)?', name) or not name:
+                    for f in facs:
+                        if (f['key'], note or name) not in facnotes:
+                            facnotes.append((f['key'], (note + ' ' + name).strip()))
+                    continue
                 k = nf(name)
-                for f in facs:
-                    if f['key'] == k or f['key'].startswith(k) or (k and k in f['key']):
-                        facnotes.append((f['key'], note))
-                        break
-                else:
-                    facnotes.append((k, note))
+                tgt = next((f for f in facs if f['key'] == k), None) or \
+                    next((f for f in facs if k and f['key'].startswith(k)), None) or \
+                    next((f for f in facs if k and k in f['key']), None)
+                facnotes.append((tgt['key'] if tgt else k, note))
         t = travel.get(f"{code}|{c['name']}")
         dist = hav(ORIGIN['lat'], ORIGIN['lng'], g['lat'], g['lng']) if g else None
+        estd = False
+        outside = not re.match(r'^(山梨|長野|静岡|東京|埼玉|神奈川)', re.sub(r'^\s*[（(][^）)]*[）)]\s*', '', c['address'] or ''))
+        if outside:
+            t = None
+        elif not t and g:
+            m_, hub, dk, route = est_travel(g['lat'], g['lng'])
+            if hub == '大月' or dk < 1.5:
+                t = [m_, f"{route}（駅から約{max(1, round(dk))}km）" if hub != '大月' else f"大月駅から約{max(1, round(dk))}km"]
+            else:
+                t = [m_, f"{route} → 大学（直線で約{round(dk)}km）"]
+            estd = True
         camps.append(dict(id=cid, name=c['name'] if c['name'] != 'キャンパス' else 'キャンパス', label=lab,
                           address=c['address'], access=c['access'], lat=g.get('lat'), lng=g.get('lng'),
                           distKm=round(dist, 1) if dist else None, travelMin=t[0] if t else None,
-                          route=t[1] if t else '', fac=facnotes))
+                          route=t[1] if t else '', est=estd, outside=outside, fac=facnotes))
         for k, _ in facnotes:
             claimed.add(k)
     # unlabeled campuses get remaining (or all if single)
@@ -174,6 +241,15 @@ def build_one(d):
         if not c['label']:
             rest = [f['key'] for f in facs if f['key'] not in claimed] if len(camps) > 1 else [f['key'] for f in facs]
             c['fac'] = [(k, '') for k in rest]
+    for c in camps:
+        dd = {}
+        for k, note in c['fac']:
+            if k in dd:
+                if note and note not in dd[k]:
+                    dd[k] = (dd[k] + '／' + note).strip('／')
+            else:
+                dd[k] = note
+        c['fac'] = [[k, v] for k, v in dd.items()]
     for c in camps:
         for k, note in c['fac']:
             for f in facs:
@@ -192,17 +268,92 @@ def build_one(d):
     for r in d['generalResults']:
         if r['year'] != gy:
             continue
-        dep, meth = r['label'].rsplit('／', 1) if '／' in r['label'] else (r['label'], '')
+        mb = re.match(r'^［([^］]+)］(.*)$', r['label'])
+        if mb:
+            rest, br = mb.group(2), mb.group(1)
+            if '／' in rest:
+                dep, mm = rest.rsplit('／', 1)
+                meth = mm + '－共テ' if br == '共テ' and not re.search(r'共テ|共通テ', mm) else mm
+            else:
+                dep, meth = rest, br
+        else:
+            dep, meth = r['label'].rsplit('／', 1) if '／' in r['label'] else (r['label'], '')
         if not meth and re.fullmatch(r'(前期|中期|後期|一般)[^／]*', dep):
             dep, meth = '', dep
         gres.append(dict(key=nf(r['faculty']), fac=r['faculty'], dep=dep, method=meth, app=r['applicants'],
                          exam=r['examinees'], pass_=r['passed'], ratio=r['ratio'], extra=r['extra']))
     # attach ratio to general entries
+    def depeq(a, b):
+        return loose(a) == loose(b) or (not a and (not b or nd(b) in ('', '学科')))
     for g in gen:
         for r in gres:
-            if r['key'] == g['key'] and r['method'] == g['method'] and (nd(r['dep']) == nd(g['dep']) or (not r['dep'] and (not g['dep'] or nd(g['dep']) in ('', '学科')))):
+            if r['key'] == g['key'] and r['method'] == g['method'] and depeq(r['dep'], g['dep']):
                 g['res'] = dict(app=r['app'], exam=r['exam'], pass_=r['pass_'], ratio=r['ratio'])
                 break
+        else:
+            cat = mcat_of(g['method'])
+            for r in gres:
+                if r['key'] == g['key'] and r['method'] == cat and depeq(r['dep'], g['dep']):
+                    g['res'] = dict(app=r['app'], exam=r['exam'], pass_=r['pass_'], ratio=r['ratio'], agg=cat)
+                    break
+    # 河合塾ボーダー（方式別）を一般選抜の各行に付ける
+    bd = d.get('border') or {}
+    for blk in bd.get('method', []):
+        k = nf(blk['fac'])
+        for row in blk['rows']:
+            m = bmeth(row.get('日程') or row.get('入試方式') or '')
+            for g in gen:
+                if g['key'] == k and g['method'] == m and loose(g['dep']) == loose(row.get('学科・専攻等', '')) and 'border' not in g:
+                    g['border'] = dict(rate=clean_b(row.get('ボーダー得点率')), hs=clean_b(row.get('ボーダー偏差値')))
+    # 学部別ボーダー偏差値
+    fac_hs = {}
+    for blk in bd.get('dept', []):
+        k = nf(blk['fac'])
+        rows = [dict(dep=r.get('学科・専攻等', ''), hs=clean_b(r.get('ボーダー偏差値'))) for r in blk['rows']]
+        fac_hs.setdefault(k, dict(fac=blk['fac'], rows=[]))['rows'] += rows
+    # 方式別の行（学部ごと）も保存
+    fac_hm = {}
+    for blk in bd.get('method', []):
+        k = nf(blk['fac'])
+        for r in blk['rows']:
+            fac_hm.setdefault(k, []).append(dict(dep=r.get('学科・専攻等', ''), method=r.get('日程') or r.get('入試方式') or '',
+                                                 rate=clean_b(r.get('ボーダー得点率')), hs=clean_b(r.get('ボーダー偏差値'))))
+    for f in facs:
+        h = fac_hs.pop(f['key'], None)
+        f['hs'] = h['rows'] if h else []
+        f['hsm'] = fac_hm.pop(f['key'], [])
+        f['hsRange'] = hs_range([r['hs'] for r in f['hs']] + [r['hs'] for r in f['hsm']])
+        f['rateRange'] = rate_range([r['rate'] for r in f['hsm']])
+    extra_hs = [dict(fac=v['fac'], rows=v['rows']) for v in fac_hs.values()]
+    # 学費（初年度納入金）
+    ex = d.get('expense') or {}
+    extra_fee = []
+    for f in facs:
+        f['fees'] = []
+    for it in ex.get('items', []):
+        k = nf(re.split(r'[（(]', it['fac'])[0])
+        lab = it['fac'][len(re.split(r'[（(]', it['fac'])[0]):].strip('（）()')
+        tots = []
+        for kk, vv in it['raw'].items():
+            mm = re.match(r'^上記合計額(?:（(.*)）)?$', kk)
+            nn = re.sub(r'[^0-9]', '', vv or '')
+            if mm and nn:
+                tots.append([mm.group(1) or '', int(nn)])
+        item = dict(label=lab, total=it['total'], totals=tots, entry=it['entry'], tuition=it['tuition'],
+                    raw={kk: vv for kk, vv in it['raw'].items() if vv}, note=it['note'])
+        if re.match(r'^全学', it['fac']):
+            for f in facs:
+                f['fees'].append(dict(item, label=lab or '全学部共通'))
+            continue
+        tgt = next((f for f in facs if f['key'] == k), None) or next((f for f in facs if k and (f['key'].startswith(k) or k.startswith(f['key']))), None)
+        if tgt:
+            tgt['fees'].append(item)
+        else:
+            item['fac'] = it['fac']
+            extra_fee.append(item)
+    for f in facs:
+        tots = [t[1] for x in f['fees'] for t in x['totals']] or [x['total'] for x in f['fees'] if x['total']]
+        f['feeRange'] = [min(tots), max(tots)] if tots else None
     ry = [r['year'] for r in d['recResults'] if r['year']]
     rres = []
     for r in d['recResults']:
@@ -215,6 +366,33 @@ def build_one(d):
                         sub=r['sub'], cap=r['capacity'], req=r['requirements'], notes=r['notes'], docs=r['docs'],
                         schedule=r['schedule'], stages=r['stages'], fields=fields_of(r['faculty'], r['department'])))
     kinds = sorted({g['method'] for g in gen})
+    mc = set()
+    for g in gen:
+        if d['type'] == '私立':
+            mc.add('共テ利用' if mcat_of(g['method']) == '共テ' else '私立一般')
+        else:
+            for x in ('前期', '中期', '後期'):
+                if x in g['method']:
+                    mc.add(x)
+    for r in rec:
+        mc.add('総合型' if r['kind'] == '総合型選抜' else '学校推薦型')
+    for r in rres:
+        mc.add('総合型' if r['kind'] == '総合型選抜' else '学校推薦型')
+    # 学部の正式名
+    full = {}
+    for g in gen + rec:
+        if g['key'] and g['key'] not in full:
+            full[g['key']] = g['fac'].replace('（昼間）学部', '学部（昼間）').replace('（夜間主）学部', '学部（夜間主）')
+    for f in facs:
+        f['full'] = full.get(f['key']) or (f['name'] if re.search(r'(学部|学域|学環|学群|学院|）)$', f['name']) else re.sub(r'\s*(新|改|名)$', '', f['name']) + '学部')
+    bl = blurb.get(code, '')
+    auto = False
+    if not bl:
+        auto = True
+        y = history(code)
+        names = [re.sub(r'\s*(新|改|名)$', '', f['full']) for f in facs]
+        bl = (f"{y}年開学。" if y else '') + (f"{'・'.join(names)}の{len(names)}学部" if len(names) <= 6 else f"{'・'.join(names[:6])}など{len(names)}学部") + \
+             f"（入学定員 計{sum((dep['capacity'] or 0) for f in facs for dep in f['departments']):,}人）。" if names else ''
     # campus fields
     for c in camps:
         fs = []
@@ -224,12 +402,15 @@ def build_one(d):
                     fs += [x for x in f['fields'] if x not in fs]
         c['fields'] = fs
     return dict(code=code, name=d['name'], type=d['type'], pref=d['pref'], hp=d['hp'],
-                admissionUrl=adm.get(code), resultUrl=resurl.get(code), blurb=blurb.get(code, ''),
+                admissionUrl=adm.get(code), resultUrl=resurl.get(code), blurb=bl, blurbAuto=auto,
+                mcat=sorted(mc), borderYear=(bd.get('year') or ''), borderSummary=(bd.get('summary') or ''),
+                feeYear=(ex.get('year') or ''), extraHs=extra_hs, extraFee=extra_fee,
                 subjectYear=d['subjectYear'], resultYear=gy, recResultYear=ry[0] if ry else None,
                 keinet=dict(top=kei(code), dept=kei(code, 'outline/department'), campus=kei(code, 'outline/campus'),
                             subject=kei(code, 'general/exam_subject'), result=kei(code, 'general/exam_result'),
                             rec=kei(code, 'recommend/exam_rec'), ao=kei(code, 'recommend/exam_ao'),
-                            recResult=kei(code, 'recommend/exam_result')),
+                            recResult=kei(code, 'recommend/exam_result'), border=kei(code, 'general/border_rate'),
+                            expense=kei(code, 'outline/expense')),
                 campuses=camps, faculties=facs, general=gen, generalResults=gres, recommend=rec, recResults=rres,
                 methods=kinds)
 
@@ -241,24 +422,54 @@ def main():
     univs = []
     for f in files:
         d = json.load(open(f))
+        if d['code'] not in order:
+            continue
+        if not d.get('faculties') and not d.get('campuses'):
+            print('skip (no data)', d['code'], d['name'])
+            continue
         univs.append(build_one(d))
     univs.sort(key=lambda u: order.get(u['code'], 999))
+    os.makedirs(f'{APP}/data/u', exist_ok=True)
+    for old in glob.glob(f'{APP}/data/u/*.js'):
+        os.remove(old)
+    DET = ('general', 'generalResults', 'recommend', 'recResults')
+    index = []
+    for u in univs:
+        det = {k: u[k] for k in DET}
+        det['desc'] = {f['key']: f['desc'] for f in u['faculties'] if f['desc']}
+        det['hsm'] = {f['key']: f['hsm'] for f in u['faculties'] if f['hsm']}
+        with open(f"{APP}/data/u/{u['code']}.js", 'w', encoding='utf-8') as w:
+            w.write('(window.UNIV_DETAIL=window.UNIV_DETAIL||{})["%s"]=' % u['code'])
+            json.dump(det, w, ensure_ascii=False, separators=(',', ':'))
+            w.write(';\n')
+        x = {k: v for k, v in u.items() if k not in DET}
+        x['faculties'] = [{k: v for k, v in f.items() if k not in ('desc', 'hsm')} | {'hasDesc': bool(f['desc'])} for f in u['faculties']]
+        x['nGeneral'] = len(u['general'])
+        x['nRec'] = len(u['recommend']) + len(u['recResults'])
+        index.append(x)
     data = dict(origin=ORIGIN, checked=CHECKED, fields=FIELD_NAMES,
-                prefs=['山梨', '長野', '静岡', '愛知', '東京', '埼玉', '神奈川'], univs=univs)
-    os.makedirs(f'{APP}/data', exist_ok=True)
-    with open(f'{APP}/data/univ_data.js', 'w', encoding='utf-8') as w:
+                prefs=['山梨', '長野', '静岡', '東京', '埼玉', '神奈川'], univs=index)
+    for old in ('univ_data.js',):
+        if os.path.exists(f'{APP}/data/{old}'):
+            os.remove(f'{APP}/data/{old}')
+    with open(f'{APP}/data/univ_index.js', 'w', encoding='utf-8') as w:
         w.write('// 自動生成ファイル（tools/build.py）。直接編集しないでください。\n')
         w.write('window.UNIV_DATA = ')
         json.dump(data, w, ensure_ascii=False, separators=(',', ':'))
         w.write(';\n')
     print('univs', len(univs), 'campuses', sum(len(u['campuses']) for u in univs),
-          'size', os.path.getsize(f'{APP}/data/univ_data.js'))
-    miss = [(u['name'], c['name']) for u in univs for c in u['campuses'] if c['travelMin'] is None or c['lat'] is None]
-    print('missing travel/geo', miss)
-    nofield = [(u['name'], f['name']) for u in univs for f in u['faculties'] if not f['fields']]
-    print('faculty without fields', nofield)
+          'index size', os.path.getsize(f'{APP}/data/univ_index.js'))
+    print('outside', [(u['name'], c['name']) for u in univs for c in u['campuses'] if c['outside']])
+    miss = [(u['name'], c['name']) for u in univs for c in u['campuses'] if not c['outside'] and (c['travelMin'] is None or c['lat'] is None)]
+    print('missing travel/geo', len(miss), miss[:30])
     nocamp = [(u['name'], f['name']) for u in univs for f in u['faculties'] if not f['campuses']]
-    print('faculty without campus', nocamp)
+    print('faculty without campus', len(nocamp), nocamp[:30])
+    print('faculty without hs', sum(1 for u in univs for f in u['faculties'] if not f['hsRange']),
+          'without fee', sum(1 for u in univs for f in u['faculties'] if not f['feeRange']),
+          'extraHs', [(u['name'], [e['fac'] for e in u['extraHs']]) for u in univs if u['extraHs']][:20],
+          'extraFee', [(u['name'], [e['fac'] for e in u['extraFee']]) for u in univs if u['extraFee']][:20])
+    gen = [g for u in univs for g in u['general']]
+    print('general', len(gen), 'with res', sum(1 for g in gen if 'res' in g), 'with border', sum(1 for g in gen if 'border' in g))
 
 
 if __name__ == '__main__':
