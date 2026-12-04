@@ -296,6 +296,50 @@ def build_one(d):
                 if r['key'] == g['key'] and r['method'] == cat and depeq(r['dep'], g['dep']):
                     g['res'] = dict(app=r['app'], exam=r['exam'], pass_=r['pass_'], ratio=r['ratio'], agg=cat)
                     break
+    # 入試日程（私立は Kei-Net の入試日程ページ。国公立は掲載前のため空）
+    sc = d.get('schedule') or {}
+    sched = []
+    for it in sc.get('items', []):
+        deps = [x.strip() for x in re.split(r'[、，,]', it['deps']) if x.strip()]
+        sched.append(dict(it, key=nf(it['fac']), depList=deps))
+    def sched_match(m, g):
+        core = re.sub(r'^［[^］]+］', '', m)
+        if m.startswith('［一般］') or not m.startswith('［'):
+            if core == g['method']:
+                return True
+        if m.startswith('［共テ］'):
+            if bmeth(m) == g['method'] or (core == g['method'] and re.search(r'共テ|共通テ', g['method'])):
+                return True
+            if g['method'] in ('共通テスト', '共テ', '共通テスト利用'):
+                return True
+        return False
+    def sched_prefix(m, g):
+        core = re.sub(r'^［[^］]+］', '', m)
+        kt = m.startswith('［共テ］')
+        gm = g['method']
+        gkt = bool(re.search(r'共テ|共通テ', gm))
+        base = re.sub(r'－?共テ$', '', gm)
+        if kt != gkt:
+            return False
+        if gm == '一般' and not kt:
+            return True
+        return bool(base) and core.startswith(base)
+    for g in gen:
+        hits = []
+        cands = [it for it in sched if it['key'] == g['key'] and sched_match(it['method'], g)] or \
+            [it for it in sched if it['key'] == g['key'] and sched_prefix(it['method'], g)]
+        for it in cands:
+            if False:
+                continue
+            if not it['depList'] or not g['dep'] or any(loose(x) == loose(g['dep']) for x in it['depList']):
+                hits.append(dict(method=it['method'], deadline=it['deadline'], exam=it['exam'],
+                                 announce=it['announce'], procedure=it['procedure']))
+        if hits:
+            uniqh = []
+            for h in hits:
+                if h not in uniqh:
+                    uniqh.append(h)
+            g['sched'] = uniqh[:6]
     # 河合塾ボーダー（方式別）を一般選抜の各行に付ける
     bd = d.get('border') or {}
     for blk in bd.get('method', []):
@@ -410,9 +454,9 @@ def build_one(d):
                             subject=kei(code, 'general/exam_subject'), result=kei(code, 'general/exam_result'),
                             rec=kei(code, 'recommend/exam_rec'), ao=kei(code, 'recommend/exam_ao'),
                             recResult=kei(code, 'recommend/exam_result'), border=kei(code, 'general/border_rate'),
-                            expense=kei(code, 'outline/expense')),
+                            expense=kei(code, 'outline/expense'), schedule=kei(code, 'general/schedule')),
                 campuses=camps, faculties=facs, general=gen, generalResults=gres, recommend=rec, recResults=rres,
-                methods=kinds)
+                methods=kinds, schedule=sched, venues=sc.get('venues', []), scheduleNote=sc.get('note', ''))
 
 
 def main():
@@ -432,7 +476,7 @@ def main():
     os.makedirs(f'{APP}/data/u', exist_ok=True)
     for old in glob.glob(f'{APP}/data/u/*.js'):
         os.remove(old)
-    DET = ('general', 'generalResults', 'recommend', 'recResults')
+    DET = ('general', 'generalResults', 'recommend', 'recResults', 'schedule', 'venues')
     index = []
     for u in univs:
         det = {k: u[k] for k in DET}
@@ -469,6 +513,8 @@ def main():
           'extraHs', [(u['name'], [e['fac'] for e in u['extraHs']]) for u in univs if u['extraHs']][:20],
           'extraFee', [(u['name'], [e['fac'] for e in u['extraFee']]) for u in univs if u['extraFee']][:20])
     gen = [g for u in univs for g in u['general']]
+    print('schedule items', sum(len(u['schedule']) for u in univs), 'univs with schedule', sum(1 for u in univs if u['schedule']),
+          'general with sched', sum(1 for g in gen if 'sched' in g))
     print('general', len(gen), 'with res', sum(1 for g in gen if 'res' in g), 'with border', sum(1 for g in gen if 'border' in g))
 
 

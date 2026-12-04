@@ -55,7 +55,7 @@
         sc.onload = () => {
           const d = DET[u.code];
           if (!d) { reject(new Error('no data')); return; }
-          Object.assign(u, { general: d.general, generalResults: d.generalResults, recommend: d.recommend, recResults: d.recResults });
+          Object.assign(u, { general: d.general, generalResults: d.generalResults, recommend: d.recommend, recResults: d.recResults, schedule: d.schedule || [], venues: d.venues || [] });
           for (const f of u.faculties) { f.desc = d.desc[f.key] || ''; f.hsm = d.hsm[f.key] || []; }
           u._loaded = true;
           resolve(u);
@@ -361,7 +361,7 @@
     const scroll = $('.dbody') ? $('.dbody').scrollTop : 0;
     const keepScroll = renderDetail._last === u.code + tab;
     renderDetail._last = u.code + tab;
-    const tabs = [['overview', '概要・キャンパス'], ['general', '一般選抜'], ['rec', '学校推薦型・総合型'], ['src', '出典・リンク']];
+    const tabs = [['overview', '概要・キャンパス'], ['general', '一般選抜'], ['sched', '入試日程'], ['rec', '学校推薦型・総合型'], ['src', '出典・リンク']];
     $('#detail-inner').innerHTML = `
       <div class="dhead">
         <div class="row1">
@@ -376,7 +376,7 @@
         <p class="blurb">${esc(u.blurb)}${u.blurbAuto ? '<span class="note">（Kei-Netの沿革・学部一覧から自動作成）</span>' : ''}</p>
         <div class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>
       </div>
-      <div class="dbody">${!u._loaded && tab !== 'src' ? '<p class="note" style="padding:20px">読み込み中…</p>' : tab === 'overview' ? overviewHtml(u) : tab === 'general' ? generalHtml(u) : tab === 'rec' ? recHtml(u) : srcHtml(u)}</div>`;
+      <div class="dbody">${!u._loaded && tab !== 'src' ? '<p class="note" style="padding:20px">読み込み中…</p>' : tab === 'overview' ? overviewHtml(u) : tab === 'general' ? generalHtml(u) : tab === 'sched' ? schedHtml(u) : tab === 'rec' ? recHtml(u) : srcHtml(u)}</div>`;
     $('#dclose').addEventListener('click', closeDetail);
     $('#detail-inner').querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; renderDetail(); }));
     const of = $('#onlyfield');
@@ -491,7 +491,7 @@
         const bd = g.border && (g.border.hs || g.border.rate) ? `<div class="bd">ボーダー ${g.border.hs ? `偏差値 <b>${esc(g.border.hs)}</b>` : ''}${g.border.hs && g.border.rate ? '・' : ''}${g.border.rate ? `共テ <b>${esc(g.border.rate)}</b>` : ''}</div>` : '';
         const ratio = r ? `<div class="ratio">${u.resultYear}年度 実質倍率 <b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b>${r.agg ? `<br><span class="note">（${r.agg === '共テ' ? '共テ利用' : '一般'}方式全体の値）</span>` : ''}<br>志願${num(r.app)}・受験${num(r.exam)}・合格${num(r.pass_)}${bd}</div>` : `<div class="ratio note">実質倍率：下の結果表を参照${bd}</div>`;
         return `<details class="exam"><summary>
-            <div class="ttl"><span class="m ${esc(g.method.replace(/[^前中後期]/g, ''))}">${esc(g.method)}</span>${esc(g.dep || '（学部一括）')}　<span class="note">募集人員 ${esc(g.cap || '—')}</span><div>${fieldTags(g.fields)}</div></div>${ratio}</summary>
+            <div class="ttl"><span class="m ${esc(g.method.replace(/[^前中後期]/g, ''))}">${esc(g.method)}</span>${esc(g.dep || '（学部一括）')}　<span class="note">募集人員 ${esc(g.cap || '—')}</span><div>${fieldTags(g.fields)}</div>${g.sched ? `<div class="sched-inline">${g.sched.map((x) => `<span>${g.sched.length > 1 ? `<i>${esc(x.method)}</i>` : ''}出願締切 <b>${esc(x.deadline)}</b>　試験 <b>${esc(x.exam)}</b>　発表 <b>${esc(x.announce)}</b>　手続締切 <b>${esc(x.procedure)}</b></span>`).join('')}</div>` : ''}</div>${ratio}</summary>
           <div class="body"><div class="two-col">${g.tests.map(scoreHtml).join('')}</div>
           ${(g.notes || []).map((n) => `<div class="remark">${esc(n)}</div>`).join('')}</div></details>`;
       }).join('');
@@ -510,6 +510,41 @@
       <div class="facnav">${nav.join('')}</div>
       ${blocks.join('') || '<p class="note">表示できる一般選抜の情報がありません。</p>'}
       ${total.length ? `<div class="sec"><h3>大学全体（${u.resultYear}年度）</h3><table class="t"><tr><th>区分</th><th class="num">志願者</th><th class="num">受験者</th><th class="num">合格者</th><th class="num">実質倍率</th></tr>${total.map((r) => `<tr><td>${esc(r.dep)}</td><td class="num">${num(r.app)}</td><td class="num">${num(r.exam)}</td><td class="num">${num(r.pass_)}</td><td class="num"><b>${r.ratio != null ? r.ratio.toFixed(1) : '—'}</b></td></tr>`).join('')}</table></div>` : ''}`;
+  }
+
+  // ---------- schedule
+  // 国公立の全国共通の日程（文部科学省「2027年度入学者選抜についての実施要領」国立大学・公立大学）
+  const NATIONAL_FRAME = {
+    common: [['大学入学共通テスト（本試験）', '2027年1月16日（土）・17日（日）'], ['個別試験（二次）の出願期間', '1月25日（月）～2月3日（水）　※締切の時刻・必着か消印有効かは大学ごとに違います']],
+    rows: [
+      ['前期日程', '2月25日から', '国立 3月6日～10日／公立 3月1日～10日', '3月15日'],
+      ['公立大学中期日程', '3月8日以降', '3月20日～24日', '3月27日までに各大学が設定'],
+      ['後期日程', '3月12日以降', '3月20日～24日', '国立 3月27日／公立 3月27日までに各大学が設定'],
+    ],
+    note: '2段階選抜（第1段階）の結果発表：前期 2月10日まで、中期 2月18日まで、後期 2月28日まで。前期日程で合格し3月15日までに入学手続をした人は、中期・後期に合格しても合格者になりません。',
+  };
+  const SCHED_LEGEND = '（消）＝消印有効／（必）＝必着／「自」＝入試日を自由に選べる／「指」＝入試日が指定される／日程を「・」「～」でつないだものは、そのすべての日に受験が必要。「-」は個別の試験なし（共通テストのみ）。';
+  function schedHtml(u) {
+    const kNat = u.type !== '私立';
+    const frame = kNat ? `<div class="sec"><h3>国公立大学の共通日程（2027年度入試）</h3>
+        <table class="t"><tr><th>項目</th><th>日程</th></tr>${NATIONAL_FRAME.common.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>
+        <table class="t" style="margin-top:8px"><tr><th>日程</th><th>試験</th><th>合格発表</th><th>入学手続締切</th></tr>${NATIONAL_FRAME.rows.filter((r) => u.type === '公立' || !/公立大学中期/.test(r[0])).map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table>
+        <p class="note">${esc(NATIONAL_FRAME.note)}</p>
+        <p class="note">出典：文部科学省「国立大学／公立大学の2027年度入学者選抜についての実施要領」。大学・学部ごとの正確な試験日・発表日・手続締切は、<a href="${esc(u.admissionUrl || u.hp)}" target="_blank" rel="noopener">大学公式の入試情報</a>の学生募集要項で確認してください。</p></div>` : '';
+    let list = u.schedule || [];
+    if (facFilterOn() && st.onlyField) list = list.filter((it) => { const f = u._facByKey[it.key]; return !f || facOk(f); });
+    const byFac = groupBy(list, (it) => it.fac);
+    const blocks = [...byFac.entries()].map(([fac, items]) => `<div class="fac-block"><h4>${esc(fac)}</h4>
+        <table class="t sched"><tr><th>学科等</th><th>日程・方式</th><th>出願締切</th><th>入試日</th><th>合格発表</th><th>手続締切</th></tr>
+        ${items.map((it) => `<tr><td>${esc(it.deps || '学部全体')}</td><td>${esc(it.method)}</td><td><b>${esc(it.deadline)}</b></td><td>${esc(it.exam)}</td><td>${esc(it.announce)}</td><td><b>${esc(it.procedure)}</b></td></tr>`).join('')}</table></div>`).join('');
+    const ven = (u.venues || []).length ? `<div class="sec"><h3>試験会場（一般選抜）</h3><table class="t"><tr><th>日程・方式</th><th>学部（学科）</th><th>入試日</th><th>試験会場</th></tr>
+        ${u.venues.map((v) => `<tr><td>${esc(v.label)}</td><td>${esc(v.fac || '全学部')}</td><td>${esc(v.exam)}</td><td>${esc(v.venue).replace(/甲府/g, '<b class="near">甲府</b>')}</td></tr>`).join('')}</table>
+        <p class="note">「甲府」など地方会場で受けられる場合があります。会場は大学に指定・制限されることがあります。</p></div>` : '';
+    const indiv = blocks ? `<div class="sec"><h3>一般選抜の日程（${esc(u.subjectYear)}）</h3><p class="note">${esc(SCHED_LEGEND)}</p>
+        <div class="toolbar">${filterToggle()}</div>${blocks}</div>` :
+      (kNat ? `<div class="warn">大学・学部ごとの日程は、Kei-Netでは12月下旬ごろに掲載される予定で、まだ載っていません。上の共通日程を目安にしてください。</div>` : `<div class="warn">Kei-Netにこの大学の一般選抜の日程が載っていません。<a href="${esc(u.admissionUrl || u.hp)}" target="_blank" rel="noopener">大学公式の入試情報</a>で確認してください。</div>`);
+    return `<div class="warn">日程は Kei-Net（河合塾）と文部科学省の資料によるもので、Kei-Net に載っているのは<b>出願の締切日</b>です。<b>出願の受付開始日・締切の時刻</b>は大学ごとに違うので、必ず学生募集要項で確認してください。学校推薦型・総合型選抜の日程は「学校推薦型・総合型」タブの各募集に載っています。</div>
+      ${frame}${indiv}${ven}`;
   }
 
   // ---------- recommend / AO
@@ -563,10 +598,11 @@
       <div class="sec"><h3>河合塾 Kei-Net（このアプリのデータの取得元）</h3><ul class="src-list">
         ${li('学部・学科', k.dept)}${li('キャンパス所在地', k.campus)}${li('入試科目（一般）', k.subject)}${li('入試結果（一般）', k.result)}
         ${li('学校推薦型選抜', k.rec)}${li('総合型選抜', k.ao)}${li('入試結果（推薦・総合）', k.recResult)}
-        ${li('偏差値（ボーダーライン）', k.border, '偏差値・共テ得点率の根拠')}${li('学費', k.expense, '初年度納入金の根拠')}
+        ${li('偏差値（ボーダーライン）', k.border, '偏差値・共テ得点率の根拠')}${li('入試日程・会場', k.schedule, '出願締切・入試日・発表・手続締切の根拠')}${li('学費', k.expense, '初年度納入金の根拠')}
       </ul>
       <p class="note">Kei-Netは河合塾が大学の発表をもとにまとめたものです。本アプリの数値は ${esc(D.checked)} に取得しました。</p></div>
       <div class="sec"><h3>その他</h3><ul class="src-list">
+        ${u.type !== '私立' ? `${li('国立大学の日程（文部科学省）', 'https://www.mext.go.jp/content/20260928-mxt_daigakuc02-000052178_5-9.pdf', '国立大学の2027年度入学者選抜についての実施要領')}${li('公立大学の日程（文部科学省）', 'https://www.mext.go.jp/content/20260928-mxt_daigakuc02-000052178_5-9-1.pdf', '公立大学の2027年度入学者選抜についての実施要領')}` : ''}
         ${li('キャンパスの座標', 'https://msearch.gsi.go.jp/address-search/AddressSearch', '国土地理院 住所検索APIで住所から変換')}
         <li><span class="lbl">所要時間・経路</span><span class="note">一般的な経路から作った目安です（${esc(D.checked)}時点）。「推定」と書かれたものは、主要駅までの時間と駅からの距離から計算した値です。実際の乗換案内で確認してください。</span></li>
       </ul></div>`;
@@ -589,6 +625,7 @@
     <ul>
       <li>学部・入試科目・推薦／総合型の情報：河合塾 Kei-Net（大学の発表をもとにした情報）。科目は ${esc(D.univs[0].subjectYear)} の予定です。私立大学の「特色」欄は、Kei-Netの沿革と学部一覧から自動で作った説明です。</li>
       <li>倍率：前年度（${esc(D.univs[0].resultYear)}年度入試）の<b>実質倍率（受験者÷合格者）</b>です。私立大学は学科ごとに「一般方式全体」「共テ利用方式全体」でまとめて発表されていることが多く、その場合は方式全体の値を表示しています。大学の発表に多い「志願倍率（志願者÷募集人員）」とは別の数字です。</li>
+      <li>入試日程：私立大学はKei-Netの「入試日程・会場」（出願締切・入試日・合格発表・手続締切）。国公立大学は大学別の日程がまだKei-Netに載っていないため、文部科学省の実施要領にある全国共通の日程を載せています。</li>
       <li>偏差値：河合塾のボーダー偏差値・共通テストボーダー得点率（${esc((D.univs.find((u) => u.borderYear) || {}).borderYear || '')}の予想）。合格可能性50％のラインで、模試の偏差値と比べるための目安です。</li>
       <li>学費：Kei-Net掲載の初年度納入金（${esc((D.univs.find((u) => u.feeYear) || {}).feeYear || '')}）。教科書代・実習費などが別にかかることがあります。</li>
       <li>キャンパスの位置：国土地理院の住所検索で住所から求めました。所要時間は目安で、「推定」は主要駅までの時間と駅からの距離から計算した値です。</li>

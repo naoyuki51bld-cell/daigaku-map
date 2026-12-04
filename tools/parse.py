@@ -458,6 +458,38 @@ def parse_top(code):
     return None
 
 
+def parse_schedule(code):
+    m = soup(code, 'general_schedule')
+    out = dict(note='', items=[], venues=[])
+    if m is None:
+        return out
+    txt = m.get_text('\n', strip=True)
+    if '新年度の情報は' in txt:
+        mm = re.search(r'※新年度の情報は[^\n]*', txt)
+        out['note'] = mm.group(0) if mm else ''
+    for tb in m.find_all('table'):
+        rows = {}
+        for tr in tb.find_all('tr'):
+            th, td = tr.find('th'), tr.find('td')
+            if th and td:
+                rows[th.get_text(strip=True)] = re.sub(r'\s+', ' ', td.get_text(' ', strip=True)).strip()
+        if '出願締切日' in rows:
+            dt = tb.find_previous('dt')
+            pt = tb.find_previous('p', class_='kn-ttl')
+            out['items'].append(dict(fac=dt.get_text(strip=True) if dt else '', deps=pt.get_text(strip=True) if pt else '',
+                                     method=rows.get('日程・方式', ''), deadline=rows.get('出願締切日', ''),
+                                     exam=rows.get('入試日', ''), announce=rows.get('合格発表日', ''),
+                                     procedure=rows.get('手続締切日', '')))
+        elif '試験会場' in rows:
+            pt = tb.find_previous(lambda t: t.name in ('h3', 'h4', 'p') and 'kn-ttl' in (t.get('class') or []))
+            vt = tb.find(lambda t: t.name == 'th' and t.get_text(strip=True) == '試験会場')
+            if vt:
+                rows['試験会場'] = ' ／ '.join(x.strip() for x in vt.find_next('td').get_text('\n').split('\n') if x.strip())
+            out['venues'].append(dict(label=pt.get_text(strip=True) if pt else '', fac=rows.get('学部(学科)', ''),
+                                      exam=rows.get('入試日', ''), venue=rows.get('試験会場', '')))
+    return out
+
+
 def run(u):
     code = u['code']
     camps = parse_campus(code)
@@ -468,7 +500,7 @@ def run(u):
              generalResults=parse_general_result(code), recResults=parse_rec_result(code),
              recommend=parse_rec(code, 'recommend_exam_rec', '学校推薦型選抜') +
              parse_rec(code, 'recommend_exam_ao', '総合型選抜'),
-             border=parse_border(code), expense=parse_expense(code))
+             border=parse_border(code), expense=parse_expense(code), schedule=parse_schedule(code))
     json.dump(d, open(f'{OUT}/{code}.json', 'w'), ensure_ascii=False, indent=1)
     return d
 
